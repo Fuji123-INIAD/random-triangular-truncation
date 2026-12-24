@@ -1,0 +1,2043 @@
+\documentclass[11pt]{article}
+\usepackage[hmargin=1in,vmargin=0.91in]{geometry}
+\usepackage{amsmath,amsthm,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\Tri}{\mathcal{L}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\one}{\mathbf{1}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\diam}{diam}
+\allowdisplaybreaks
+\setlength{\emergencystretch}{2em}
+\hypersetup{pdfauthor={Yuki Fujita},pdftitle={Random triangular truncation with sharp leading constant and convergence rates for a single reused block order},pdfsubject={Research preprint}}
+\author{Yuki Fujita\\[2pt]\small Independent Researcher\\
+\small\href{https://orcid.org/0009-0006-0581-6828}{ORCID 0009-0006-0581-6828}}
+\date{\small Preprint \(\cdot\) December 2026 \(\cdot\) \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\title{Random triangular truncation with sharp leading constant\\
+and convergence rates for a single reused block order}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The largest expected norm of the strict lower triangle of a uniformly
+reordered Hermitian contraction is asymptotic to
+$\pi^{-1}\log\log n$, even for real symmetric inputs. We give uniform
+moment and quantile estimates and prove finite-dimensional minimaxity
+of the uniform order. We decompose each random vector component
+into terms and count the labels in each term, excluding the
+component's own label. A weighted estimate gives matching
+worst-case convergence rates for proximal block updates with
+separable convex penalties of bounded domain and block
+Frank--Wolfe updates on products of compact convex sets.
+The smooth part is a convex quadratic with Hessian
+$0\preceq Q\preceq LI$, where $L>0$. We reuse a single stable
+sort by independent uniform labels. The initial point may depend
+on the observed order, subject to $h(x^0)\le LD^2$, where $h$
+is the objective gap and $D^2$ is the sum of squared block
+diameters. The worst case ranges over arbitrary finite block
+dimensions subject to a weighted Frobenius bound on the
+off-diagonal block columns of $Q/L$.
+\end{abstract}
+
+\section{The average after the norm}
+
+For an ordering $\sigma$ of the indices, let $\Tri_\sigma X$ retain
+the entry $X_{ij}$ exactly when $j$ precedes $i$ in $\sigma$, setting
+all other entries to zero. We use the same convention for blocks and
+write $\Tri$ for natural order. Simultaneously permuting the rows
+and columns, taking the strict lower triangle, and returning to the
+original coordinates gives this operator.
+
+All matrix norms are Euclidean operator norms unless marked F for
+the Frobenius norm. Vector norms are Euclidean. A contraction has
+operator norm at most one. All logarithms are natural unless a base
+is indicated. The constants in $\lesssim$, $\gtrsim$, $\asymp$ and
+$O(\cdot)$ are absolute unless otherwise specified.
+
+The deterministic norm of triangular truncation grows logarithmically
+with dimension. A random order need not remove every large triangular
+part. For instance, several disjoint small matrices give several
+opportunities for a particular internal order to occur. The upper
+bound requires control of the direction attaining the norm, which
+may itself depend on the order. We obtain this control by decomposing
+random vectors according to their dependence on the labels that
+generate the order.
+
+\paragraph{Relation to earlier work.}
+For Hermitian $X$, Oswald and Zhou \cite[eq.~(14)]{oz} ask
+whether the uniform mean of the triangular norms is at most
+$C_n\norm X$ with $C_n=o(\log n)$. Unitary invariance of the norm
+and homogeneity identify the least constant at size $n$ with
+$V_1(n)$ for the Hermitian class in Theorem~\ref{thm:uniform}.
+In their discussion before (12) and after (14), Oswald and Zhou
+\cite{oz} also refer to Theorem~8.4 of Bourgain and Tzafriri
+\cite{bt} in connection with ordering questions.
+Our proof is independent of that result.
+
+The favorable-order result in \cite[Theorem~3]{oz} concerns an
+infimum over orders, as does \cite[eq.~(2)]{corr}. For a uniform
+order let $M=\Tri_\sigma X$ in the original coordinates and put
+$X_0=X-\diag(X)$, with $\diag$ denoting diagonal projection here.
+The identity in the correction \cite[eqs.~(3)--(5)]{corr} reads
+\[
+ \E_\sigma(MM^*)=\tfrac13 X_0^2+\tfrac16\diag(X_0^2).
+\]
+Indeed, a column index distinct from the row indices precedes
+both with probability $1/3$ for distinct rows and $1/2$ for
+coincident rows. This identity controls
+$\E_\sigma\norm{M^*u}^2$ for each fixed $u$.
+For any random matrix $M$ with $\E\norm M^2<\infty$,
+\[
+ \norm{\E(MM^*)}
+ =\sup_{\norm u=1}\E\norm{M^*u}^2
+ \le \E\norm M^2.
+\]
+An estimate on the left alone does not give an upper bound of
+the same size on the right. Zhou
+\cite[Theorem~1(i), (iv) and (v)]{zhou22} gives the exact
+cotangent multiplier norm, a favorable simultaneous permutation
+and an estimate for the norm of an averaged conjugate transform.
+In part (v) the permutation average is taken inside the norm.
+
+Kashin \cite[Section~2, Theorem~3 and pp.~387--390]{kashin}
+studies favorable permutations in norms from $\ell_2$ to
+$\ell_q$, $1\le q<2$. The averaging assertion on p.~390
+permutes columns alone. In Theorem~\ref{thm:uniform} the same
+uniform permutation acts on both indices, and the
+$\ell_2$-to-$\ell_2$ norm is taken before averaging.
+Double-logarithmic estimates in Lewko and Lewko
+\cite[Theorem~10]{ll} and M.~Lewko \cite[Theorem~2]{ml}
+concern maximal or variation operators for rearranged
+orthonormal systems. Their hypotheses and quantifiers on the
+ordering differ from those in \cite[eq.~(14)]{oz}.
+
+\begin{theorem}\label{thm:uniform}
+Let $\sigma$ be uniform on the permutations of $n$ indices and let
+$X$ be fixed before sampling. Write $Y=\norm{\Tri_\sigma X}$.
+Consider either the class of Hermitian contractions on $\C^n$ or
+the class of real symmetric contractions on $\R^n$. For each class
+define
+\begin{align*}
+ V_r(n)&=\sup_X(\E Y^r)^{1/r},
+       &&1\le r<\infty,\\
+ V_\delta(n)&=\sup_X\inf\{x\in\R\mid\Prob(Y>x)\le\delta\},
+       &&0<\delta\le\tfrac12.
+\end{align*}
+For $n\ge2$ use the respective scales
+\[
+ s=
+ \begin{cases}
+ \min\{u\ge\log n\mid u\log u\ge r\},&\text{for }V_r(n),\\
+ \log(n/\delta),&\text{for }V_\delta(n).
+ \end{cases}
+\]
+In both cases $s>1$. With $V_*$ denoting the corresponding quantity,
+\[
+ \frac1\pi\log\min\{n,s/\log s\}-O(1)
+ \le V_*
+ \le\frac1\pi\log\min\{n,s\}+O(1).
+\]
+The bounds hold for all $n\ge n_0$ with an absolute $n_0>e^e$
+and absolute error constants independent of $r$ and $\delta$.
+The upper bounds also hold over all real or complex contractions.
+
+In particular, for $n\ge n_0$ we have $s=\log n$ when $r=1$,
+so in either stated class
+\[
+ \frac{\log\log n-\log\log\log n}{\pi}-O(1)
+ \le \sup_X\E Y
+ \le \frac{\log\log n}{\pi}+O(1).
+\]
+At every size the uniform order minimizes each of the worst-case
+moments and quantiles among order laws independent of the input.
+\end{theorem}
+
+The leading coefficient in the two-sided estimate is uniform.
+Indeed, for $n\ge n_0$ and $\log n\le s\le n$ the difference
+between the two logarithmic expressions before division by $\pi$
+is at most $\log\log s$. For $n\ge n_0$ and $s\ge n$,
+monotonicity of $s/\log s$ gives a difference at most
+$\log\log n$. In both ranges the difference is of smaller order
+than $\log\min\{n,s\}$, uniformly in the parameters.
+These estimates leave the second term of the worst-case mean
+undetermined. At $n=1$ all the norms in the
+theorem vanish.
+
+\subsection*{A common deterministic scale}
+
+We recall the deterministic phase calculation and the associated
+extremal example. The Fourier diagonalization, spectral-sign
+construction and constant-vector test below follow the approach
+of Zhou \cite[Lemmas~4--6, Example~1 and eqs.~(6)--(8)]{zhou}.
+The deterministic leading coefficient and logarithmic examples
+are part of the earlier theory. For the deterministic additive
+constant for both strict and inclusive truncation on complex
+matrices, see Wang \cite[Corollary~4]{wang}.
+
+In a calculation of size $m$ index from zero, with
+$0\le j,k,\ell\le m-1$. Set
+\[
+ \theta_\ell=\frac{(2\ell+1)\pi}{2m},\qquad
+ z_\ell=e^{2\ii\theta_\ell},\qquad
+ c_\ell=\cot\theta_\ell,
+\]
+and define
+\[
+ G_m=\frac1{2m}\sum_{\ell=0}^{m-1}|c_\ell|,
+ \qquad
+ G_m^*=\max_{1\le h\le m}G_h.
+\]
+Let $\Sigma_{jk}=\sgn(j-k)$, with $\sgn(0)=0$.
+The matrix $V_{j\ell}=z_\ell^j/\sqrt m$ is unitary by geometric
+summation. Since $z_\ell^m=-1$,
+\[
+ \sum_{k<j}z_\ell^k-\sum_{k>j}z_\ell^k
+ =z_\ell^j\frac{1+z_\ell}{z_\ell-1}
+ =-\ii c_\ell z_\ell^j.
+\]
+Consequently $\ii\Sigma=V\diag(c_\ell)V^*$.
+
+For $m$ ordered mutually orthogonal blocks with projections
+$\Pi_0,\ldots,\Pi_{m-1}$ summing to $I$, put
+\[
+ \Phi_\ell=\sum_{j=0}^{m-1}z_\ell^j\Pi_j.
+\]
+Each $\Phi_\ell$ is unitary. Comparing the $(j,k)$ blocks gives
+\begin{equation}\label{eq:phase}
+ 2\Tri X
+ =X-\sum_j\Pi_jX\Pi_j
+   +\frac1{\ii m}\sum_\ell c_\ell\Phi_\ell X\Phi_\ell^*.
+\end{equation}
+The block diagonal part has norm at most $\norm X$. The last
+term, which multiplies the blocks by $\Sigma_{jk}$, has norm at
+most $2G_m\norm X$. Hence
+\begin{equation}\label{eq:det}
+ \norm{\Tri X}\le(1+G_m)\norm X.
+\end{equation}
+Complexification gives the same bound for real matrices.
+
+Pairing opposite cotangents and using
+$\cot x=1/x+O(1)$ on $(0,\pi/2]$ gives
+\[
+ G_m=\frac2\pi
+       \sum_{\ell=0}^{\lfloor m/2\rfloor-1}\frac1{2\ell+1}
+       +O(1)
+     =\frac1\pi\log m+O(1).
+\]
+The same estimate holds for $G_m^*$.
+
+For the converse example let
+\[
+ \Omega_m=V\diag(\sgn c_\ell)V^*,
+ \qquad
+ \xi_m=m^{-1/2}\one_m,
+\]
+where $\one_m$ is the all-ones vector. Conjugate pairing of the
+columns indexed by $\ell$ and $m-1-\ell$ shows that $\Omega_m$
+is purely imaginary, Hermitian and zero on the diagonal. Its norm
+is at most one. Pairing the two entries of each unordered pair in
+the trace gives
+\begin{align}
+ 2m\,\operatorname{Im}
+   \bigl(\xi_m^*(\Tri\Omega_m)\xi_m\bigr)
+ &=\tr(\ii\Sigma\Omega_m) \notag\\
+ &=\sum_\ell|c_\ell|=2mG_m.
+ \label{eq:witness}
+\end{align}
+In particular $\norm{\Tri\Omega_m}\ge G_m$.
+
+For even $m$, the phases indexed by $\ell$ and $\ell+m/2$,
+$0\le\ell<m/2$, are negatives of each other and their cotangents
+have opposite signs. Thus entries with $j-k$ even vanish.
+Conjugating $\Omega_m$ by $\diag(1,\ii,1,\ii,\ldots)$ gives a
+real symmetric contraction. Diagonal unitary conjugation commutes
+with every triangular truncation, so the natural-order norm of
+this real example is still at least $G_m$.
+
+\subsection*{The random step}
+
+Let $X$ act on an orthogonal sum of $n$ finite-dimensional real
+or complex blocks. Assign independent uniform labels
+$U_1,\ldots,U_n$ in $\{1,\ldots,K\}$, where $K\ge1$. First keep
+only strict label comparisons, defining the random block matrix
+\[
+ T_{ij}=\one_{\{U_j<U_i\}}X_{ij}.
+\]
+We regard $T$ as a multiplication operator on random columns
+$f=(f_j)_{j=1}^n$ with norm
+\[
+ \norm f_2^2=\E\sum_j\norm{f_j}^2.
+\]
+Here and below, norms of operators on this product space are
+induced by $\norm{\cdot}_2$.
+
+A column has degree at most $q$ if each $f_j$ is a sum of terms,
+each depending on the label $U_j$ and at most $q$ other labels.
+The subsets of other labels may vary among the terms. In
+particular, the sum of functions of individual labels has degree
+at most one. The definition counts the size of each support,
+rather than the union of the supports of all summands.
+
+Multiplication by $T$ raises the degree by at most one. In a
+term contributing to component $i$ from component $j$, the old
+self label $U_j$ may become an additional outside label, while
+$U_i$ is free in component $i$. The same statement holds for
+$T^*$.
+
+\begin{lemma}\label{lem:degree}
+For a contraction $X$ on $n$ blocks and a column $f$ of degree
+at most $q$, where $q$ is a nonnegative integer,
+\[
+ \norm{Tf}_2\le
+ \bigl(5+G^*_{\min\{n,q+1\}}\bigr)\norm f_2.
+\]
+The same bound holds for $T^*$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathsf A_h$ denote averaging in the variable $U_h$, leaving
+the other variables fixed. These are commuting orthogonal
+projections, as follows by finite summation. In each component
+expand the product of $\mathsf A_h+(I-\mathsf A_h)$ over $h\ne j$.
+This gives the orthogonal decomposition
+\begin{align*}
+ f_j&=\sum_{S\subseteq[n]\setminus\{j\}}f_{j,S},\\
+ f_{j,S}
+ &=\prod_{h\in S}(I-\mathsf A_h)
+   \prod_{h\notin S\cup\{j\}}\mathsf A_h f_j,
+\end{align*}
+where $[n]=\{1,\ldots,n\}$. Each piece depends only on the labels
+in $S\cup\{j\}$ and has mean zero in every variable in $S$.
+A summand supported on at most $q$ outside variables is killed
+by at least one complementary projection whenever $|S|>q$.
+Thus $f_{j,S}=0$ for $|S|>q$, and
+\begin{equation}\label{eq:orth}
+ \sum_{j,S}\E\norm{f_{j,S}}^2=\norm f_2^2.
+\end{equation}
+Expand an unrestricted test column $g$ in the same way, using
+supports $S'$ in component $i$.
+
+For $i\ne j$ consider a term in $\E g^*Tf$ of the form
+\[
+ \E\bigl[
+ g_{i,S'}^*\,\one_{\{U_j<U_i\}}X_{ij}f_{j,S}
+ \bigr].
+\]
+A disagreement between $S$ and $S'$ outside $\{i,j\}$ makes this
+term zero by averaging in a variable in the disagreement.
+Otherwise there is a unique set $R$ such that
+\begin{equation}\label{eq:regroup}
+ S=R\setminus\{j\},\qquad S'=R\setminus\{i\}.
+\end{equation}
+Indeed $R=S\cup S'$ works, since membership at $i$ is determined
+by $S$ and membership at $j$ by $S'$. These conditions also
+prove uniqueness. Conversely, the two sets in
+\eqref{eq:regroup} always agree off $\{i,j\}$.
+
+Fix $R$. Keep the actual independent labels in $R$. Introduce
+two fresh independent uniform labels $u,w$, independent of those
+in $R$. For every row $i\notin R$ replace its self label by $u$,
+and for every column $j\notin R$ replace its self label by $w$.
+For each individual summand the joint law of all variables
+appearing in it is preserved. An outside self label occurs only
+on its own side and in the comparison, and the row and column
+indices are distinct. Linearity of expectation permits the
+common replacements throughout a rectangle.
+
+Split the terms according to membership in $R$. The following
+bounds apply pointwise to the indicated part of $X$ after the
+replacement.
+\[
+\begin{array}{cclc}
+ i&j&\text{operation on the rectangle}&\text{bound}\\ \hline
+ \notin R&\notin R&
+   \text{delete diagonal blocks and multiply by }\one_{\{w<u\}}&2\\
+ \in R&\notin R&
+   \text{retain rows with }U_i>w&1\\
+ \notin R&\in R&
+   \text{retain columns with }U_j<u&1\\
+ \in R&\in R&
+   \text{truncate by occupied label groups}&
+       1+G^*_{\min\{n,q+1\}}
+\end{array}
+\]
+In the first line both the rectangle and its block diagonal part
+have norm at most one. The two middle operations are projections
+on one side of a contraction. For the last line, a nonzero input
+requires $|R|\le q+1$. Grouping equal labels together and using
+\eqref{eq:det} gives the asserted bound.
+
+For completeness, in each line assemble the substituted input
+pieces into a column $f^R$ on the indicated column indices and
+the substituted test pieces into $g^R$ on the indicated row
+indices. For a fixed membership choice of $j$ in $R$, the pair
+$(j,R\setminus\{j\})$ recovers $R$ uniquely. Substitution
+preserves the expectation of each squared norm. Hence
+\[
+ \sum_R\E\norm{f^R}^2
+ \le \sum_{j,S}\E\norm{f_{j,S}}^2=\norm f_2^2.
+\]
+The analogous bound holds for $g^R$. Cauchy--Schwarz jointly
+over $R$ and the randomness bounds the contribution of a line
+by its displayed constant times $\norm f_2\norm g_2$.
+Summing the four bounds and taking the dual norm proves the
+claim for $T$. The adjoint is obtained by using $X^*$ and
+reversing the labels, so the argument applies to it as well.
+\end{proof}
+
+\paragraph{Only one rectangle raises degree.}
+Let $\mathcal D_j$ project onto degrees at most $j$ by retaining
+the centered supports of size at most $j$. Equation
+\eqref{eq:regroup} gives
+\[
+ |S'|-|S|=\one_{\{j\in R\}}-\one_{\{i\in R\}},
+\]
+where here $i,j$ are the row and column indices. Consequently
+only the third line of the table can increase the support size.
+Testing an input of degree at most $a$ against a column supported
+on degrees above $a$ gives
+\begin{equation}\label{eq:raising}
+ \norm{(I-\mathcal D_a)T\mathcal D_a}\le1,
+ \qquad
+ (I-\mathcal D_{a+1})T\mathcal D_a=0.
+\end{equation}
+The same assertions hold for $T^*$. The separate bound on the
+degree-increasing part will allow a tail estimate with an
+absolute additive margin.
+
+\subsection*{Finite tail bounds}
+
+For scalar indices, any contraction $X$ and every integer $q\ge1$,
+we will prove
+\begin{equation}\label{eq:tail}
+ \Prob\{Y>4+G_q^*\}\le n4^{-q}.
+\end{equation}
+We first give the projection argument for $T$ itself. It gives
+the threshold $7+G_q^*$ and isolates the part of the argument
+that also applies to a signed comparison.
+
+Put $c=5+G_q^*$ and consider the self-adjoint multiplication
+operator on two copies of the product space defined by
+\[
+ \mathcal A(x,y)=(T^*y,Tx).
+\]
+Extend $\mathcal D_j$ to both copies diagonally. For $j<q$ one
+has $\min\{n,j+1\}\le q$, so Lemma~\ref{lem:degree} gives
+$\norm{\mathcal A\mathcal D_j}\le c$. Equation
+\eqref{eq:raising} holds for $\mathcal A$ with the extended
+projections.
+
+On each label configuration $\omega$ where $\norm{T(\omega)}>c+2$,
+choose unit top right and left singular vectors $v_\omega,w_\omega$
+forming a singular pair. Project the first component onto
+$\operatorname{span}\{v_\omega\}$ and the second onto
+$\operatorname{span}\{w_\omega\}$. Use the zero projection
+elsewhere. Since the label space is finite this defines an
+orthogonal projection $\Gamma$ on the product space.
+The singular vector equations imply, for every doubled column $z$,
+\begin{align*}
+ \norm{\Gamma\mathcal A z}_2^2
+ &=\E\bigl[\norm{T(\omega)}^2
+                 \norm{\Gamma(\omega)z(\omega)}^2\bigr]\\
+ &\ge(c+2)^2\norm{\Gamma z}_2^2.
+\end{align*}
+
+Set $a_j=\norm{\Gamma\mathcal D_j}$. For $j<q$ split
+$\mathcal A\mathcal D_jz$ into its projection onto degrees at
+most $j$ and its remainder. The first part has norm at most
+$c\norm z_2$. The remainder has norm at most $\norm z_2$ and
+belongs to the range of $\mathcal D_{j+1}$, by
+\eqref{eq:raising}. Applying $\Gamma$ to these two parts yields
+\[
+ (c+2)a_j\le ca_j+a_{j+1}.
+\]
+Since $a_q\le1$, iteration gives $a_0\le2^{-q}$.
+
+On the first component the pointwise projection has rank one on
+the event and rank zero elsewhere. For the constant standard
+basis columns $e_i$ this gives
+\begin{align*}
+ \Prob\{\norm T>c+2\}
+ &=\sum_{i=1}^n\norm{\Gamma(e_i,0)}_2^2\\
+ &\le n a_0^2\le n4^{-q}.
+\end{align*}
+All these columns have degree zero.
+
+On the event of distinct labels the induced order is uniform,
+and $T$ is the corresponding strict triangular part. The
+probability of a collision is at most $\binom n2/K$. Multiplying
+the uniform-order tail probability by the probability of distinct
+labels therefore bounds the product by $n4^{-q}$. Letting $K$
+tend to infinity proves
+\[
+ \Prob\{Y>7+G_q^*\}\le n4^{-q}.
+\]
+The use of distinct labels comes after the product-space
+argument, which requires independence.
+
+\paragraph{A smaller finite threshold.}
+Define
+\[
+ F_{ij}=\sgn(U_i-U_j)X_{ij}.
+\]
+For $F$ the first three rectangle bounds in the proof of
+Lemma~\ref{lem:degree} remain $2,1,1$. Since $\sgn(0)=0$,
+$F_{ii}=0$. In the first rectangle we therefore delete the
+diagonal before multiplying by the common sign $\sgn(u-w)$.
+The two mixed rectangles acquire only row or column multipliers
+of modulus at most one. In the fourth rectangle the sign part of
+\eqref{eq:phase} alone gives the bound $2G_q^*$ on degrees
+below $q$. The degree-increasing part has norm at most one,
+also for $F^*$.
+
+The same projection argument with $c=4+2G_q^*$ now yields
+\[
+ \Prob\{\norm F>6+2G_q^*\}\le n4^{-q}.
+\]
+Let $P_a$ denote the projection onto indices of label $a$.
+Comparison of entries gives
+\[
+ 2T=F+X-\sum_aP_aXP_a.
+\]
+Orthogonality of the label groups gives
+$\norm{\sum_aP_aXP_a}\le\norm X\le1$, so
+$\norm{X-\sum_aP_aXP_a}\le2$. Passing to distinct labels as
+above proves \eqref{eq:tail}. We make no claim that the additive
+constant in this finite bound is optimal.
+
+\subsection*{Completion of Theorem~\ref{thm:uniform}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:uniform}]
+For quantiles use $q=\lceil s\rceil$ in \eqref{eq:tail}. Since
+$n4^{-q}\le ne^{-s}=\delta$, the quantile is bounded by
+$4+G^*_{\lceil s\rceil}$. The deterministic estimate
+\eqref{eq:det} gives the other upper bound needed for the minimum.
+
+For moments define the integer random variable
+\[
+ J=\min\{q\ge1\mid Y\le4+G_q^*\}.
+\]
+It satisfies $J\le n$ by \eqref{eq:det}. The term for $J=1$
+contributes at most $e$ to $\E e^J$. For $j\ge1$ use
+$\Prob(J=j+1)\le\Prob(J>j)\le n4^{-j}$. It follows that
+\[
+ \E e^J\le ne\sum_{j\ge0}(e/4)^j=O(n).
+\]
+Choose an absolute $C>1$ such that
+$Y\le C+\pi^{-1}\log J$ and set $B_s=C+\pi^{-1}\log s$.
+Since $J\ge1$ and $s>1$,
+\[
+ 1+\frac{\log(J/s)}{\pi B_s}
+ =\frac{C+\pi^{-1}\log J}{B_s}>0.
+\]
+Twice using $1+x\le e^x$ gives
+\begin{align*}
+ \E(Y/B_s)^{\pi B_s s}
+ &\le \E\left(1+\frac{\log(J/s)}{\pi B_s}\right)^{\pi B_s s}\\
+ &\le \E(J/s)^s
+ \le e^{-s}\E e^J=O(1).
+\end{align*}
+The last estimate uses $s\ge\log n$. Since
+$r\le s\log s\le\pi B_s s$, monotonicity of power means gives
+\[
+ (\E Y^r)^{1/r}
+ \le B_s\exp\bigl(O(1)/(B_s s)\bigr)
+ =B_s+O(1/s).
+\]
+The last equality uses $B_s s\ge C>1$ and
+$e^x=1+O(|x|)$ for bounded $x$.
+Combining this with \eqref{eq:det} proves the moment upper bound.
+
+For the lower bounds take $n$ sufficiently large and let $m$
+be the largest even integer at most
+\[
+ \min\{n,s/(4\log s)\}.
+\]
+This is well defined uniformly for the stated parameters, since
+$s\ge\log n$ and $s/\log s$ is increasing for $s>e$.
+Moreover
+\[
+ m\gtrsim\min\{n,s/\log s\},\qquad
+ \log(m!)\le m\log m\le s/4.
+\]
+Use $\lfloor n/m\rfloor$ disjoint copies of the real example
+following \eqref{eq:witness} and pad by zeros. The resulting
+matrix is a real symmetric contraction.
+
+The internal orders of the copies are independent and uniform.
+One way to see this is to realize the full permutation by ranking
+independent continuous uniform labels. The event that some copy
+has its designated natural order has probability
+\[
+ P_{\rm hit}
+ =1-(1-1/m!)^{\lfloor n/m\rfloor}.
+\]
+On this event compression to that copy gives $Y\ge G_m$.
+
+If $s\le2\log n$, then
+\[
+ P_{\rm hit}\ge1-\exp\bigl(-\sqrt n/(2m)\bigr).
+\]
+Since $m\le2\log n$ here, this probability exceeds $1/2$ for
+all sufficiently large $n$, uniformly in $s$. The loss in the
+moment bound $G_mP_{\rm hit}^{1/r}$ is at most
+$G_m(1-P_{\rm hit})=O(1)$.
+
+If $s>2\log n$, one copy already gives
+$P_{\rm hit}\ge e^{-s/4}$. For quantiles,
+$\delta=ne^{-s}$ and
+\[
+ e^{-s/4}=(\delta/n)^{1/4}>\delta^{1/2}>\delta.
+\]
+For moments this range has $r=s\log s$. Consequently
+\[
+ P_{\rm hit}^{1/r}\ge e^{-1/(4\log s)},\qquad
+ (1-P_{\rm hit}^{1/r})G_m\le\frac{G_m}{4\log s}=O(1),
+\]
+where $m\le s$ was used. In both ranges a probability strictly
+greater than $\delta$ of attaining at least $G_m$ forces the
+upper $\delta$-quantile to be at least $G_m$. The estimate on
+$G_m$ now proves both lower bounds.
+
+Finally fix an arbitrary input-independent order law and any
+admissible matrix $X$. Relabel the input uniformly and
+independently before applying this law. In the original indices
+the resulting order is uniform. Averaging over relabelings shows
+that some relabeling has $r$th moment at least the uniform
+$r$th moment of $X$. For every threshold strictly below the
+uniform upper $\delta$-quantile of $X$, some relabeling has
+exceedance probability greater than $\delta$. Its quantile is
+at least that threshold. Taking the supremum first over such
+thresholds and then over $X$ proves minimaxity for quantiles as
+well. Both input classes are invariant under relabeling.
+\end{proof}
+
+For Hermitian or real symmetric matrices with spectrum restricted
+to an interval $[\ell,h]$, the corresponding worst-case
+quantities are multiplied by $(h-\ell)/2$. Indeed, if $h>\ell$,
+every such matrix is $(h+\ell)I/2$ plus $(h-\ell)/2$ times a
+self-adjoint contraction. Diagonal shifts disappear under
+truncation. If $h=\ell$ the triangular part vanishes.
+
+\section{Stable sorting and a weighted estimate}
+
+Let the underlying real Euclidean space be the orthogonal direct
+sum of $n$ finite-dimensional blocks. Denote the isometric
+embeddings of the blocks by $E_i$, so that
+\[
+ E_i^*E_j=0\quad(i\ne j),\qquad
+ E_i^*E_i=I,\qquad \sum_iE_iE_i^*=I.
+\]
+Write $\Pi_i=E_iE_i^*$ and $\Pi_S=\sum_{i\in S}\Pi_i$ for a set
+of block indices $S$.
+
+Let $d_i\ge0$ and let $D^2=\sum_i d_i^2>0$. Suppose $H$ is a
+real symmetric contraction with $E_i^*HE_i=0$ for every $i$,
+satisfying the weighted column budget
+\begin{equation}\label{eq:budget}
+ \sum_i d_i^2\norm{HE_i}_F^2\le vD^2,\qquad v\ge1.
+\end{equation}
+Assign independent uniform labels in $\{1,\ldots,k\}$ and sort
+by increasing label, retaining the natural order on ties.
+Here $1\le k\le n$ is an integer. This is the inverse
+$k$-shuffle described by Bayer and Diaconis
+\cite[Section~3, p.~299]{bd}.
+Even $k=n$ permits ties.
+
+Set
+\begin{equation}\label{eq:scales}
+ \begin{split}
+ b&=1+k^{-1}\log n,\\
+ A&=1+\min\{\log n,\log(1+\log v)\},\\
+ B&=A+b-1.
+ \end{split}
+\end{equation}
+For a block matrix $Z$ put $Z_i=E_i^*Z$ and define
+\[
+ W(Z)=\sup_{\norm u\le1}\sum_i d_i\norm{Z_i u}.
+\]
+The elementary bound $W(Z)\le D\norm Z$ follows from
+Cauchy--Schwarz. For small column budgets a direct estimate of
+$W$ can be substantially smaller than this operator-norm bound.
+
+\begin{theorem}\label{thm:weighted}
+Fix a real symmetric contraction $H$ with zero diagonal blocks
+and weights $d_i\ge0$ with $D>0$ satisfying \eqref{eq:budget}
+before sampling the labels. For the stable order $\sigma$ just
+defined, with $1\le k\le n$, put $M=\Tri_\sigma H$. Then
+\[
+ \bigl(\E W(M)^2\bigr)^{1/2}\lesssim DB.
+\]
+The constant is independent of all block dimensions.
+\end{theorem}
+
+For scalar blocks with $d_i=1$ one may take $v=1$, since every
+column of a contraction has length at most one. In this case
+the conclusion is
+\[
+ \left(\E\left(\frac{\norm M_{2\to1}}{\sqrt n}\right)^2
+                \right)^{1/2}
+ \lesssim 1+\frac{\log n}{k},
+\]
+where $\norm M_{2\to1}=\sup_{\norm u\le1}\sum_i|(Mu)_i|$.
+
+The proof uses the orthogonal decomposition of functions of
+independent variables familiar from the Efron--Stein method
+\cite{es}. For the column selection step we also use a moment
+argument for randomly selected submatrices, a subject treated,
+for example, in \cite{tropp}. We give the estimates needed for
+the present block and triangular structure.
+
+\begin{proof}[Proof of Theorem~\ref{thm:weighted}]
+If $n=1$ then $H=0$, so suppose $n\ge2$. Write
+\[
+ p=1/k,\qquad \ell=\log(2n).
+\]
+We first estimate multiplication at low degrees, including the
+comparisons of tied labels. We then control signed fluctuations
+and the remaining conditional mean separately.
+
+\paragraph{Low degree.}
+A rectangular restriction of $\Tri X$ with at most $h$ block
+indices on one side has norm at most
+\begin{equation}\label{eq:rectangle}
+ C(1+\log(1+h))\norm X.
+\end{equation}
+For $h\ge1$, isolate the indices on that side as singleton
+groups and collect the intervening gaps as consecutive groups.
+There are at most $2h+1$ groups. The truncation between groups
+agrees with the required entries after restriction to the
+rectangle. Equation \eqref{eq:det} proves the bound. An empty
+rectangle has norm zero.
+
+For $M$ and also for any fixed rectangular restriction of $M$
+with the other entries set to zero, the multiplication estimate
+of Lemma~\ref{lem:degree} holds with the bound
+\begin{equation}\label{eq:stabledegree}
+ \Lambda_q=C\bigl(1+p\ell+\log(1+q)\bigr)
+ \qquad(q\ge0).
+\end{equation}
+To see this, repeat the regrouping in \eqref{eq:regroup}.
+The strict label comparisons in the first three lines of the
+table retain their bounds. In the outside-outside line ties add
+the natural-order truncation of the rectangle with $u=w$.
+For each possible common label $a$,
+\[
+ \Prob(u=w=a)=1/k^2=p/k.
+\]
+Thus the tie contribution is $p$ times an average with a single
+common uniform label on the two sides. Under this common-label
+law the substituted squared norms on each side still have their
+original expectations. Cauchy--Schwarz as in the proof of the
+lemma and \eqref{eq:det} give a cost $O(p\ell)$.
+
+For a row inside $R$ and a column outside, the tied rows are
+those with $U_i=w$. The remaining mask is the natural-order
+triangle, and the row side has at most $|R|\le q$ indices on
+nonzero inputs. For a row outside and a column inside, restrict
+the tied columns to those with $U_j=u$ and use $|R|\le q+1$.
+Equation \eqref{eq:rectangle} bounds both contributions.
+When both indices are inside, sort those indices stably and
+apply \eqref{eq:det} with at most $q+1$ blocks.
+For $q=0$ the second line would require $i\in R$ with $|R|=0$,
+and the fourth would require distinct $i,j$ in a set of size
+at most one. Both contributions vanish.
+These estimates give \eqref{eq:stabledegree}. For the adjoint
+reverse both the label order and the order used to break ties.
+In either direction the degree increases by at most one.
+
+\paragraph{Signed fluctuations.}
+Let $\epsilon_i$ be independent fair signs, independent of all
+other randomness. For a fixed real block matrix $Z$ define
+\[
+ \mathcal R(Z)=
+ \sup_{\norm u\le1}\left|\sum_i\epsilon_i d_i\norm{Z_i u}\right|.
+\]
+We claim that
+\begin{equation}\label{eq:sign}
+ \E_\epsilon\mathcal R(Z)^2
+ \lesssim\sum_i d_i^2\norm{Z_i}_F^2.
+\end{equation}
+Let $\mathcal R_+(Z)$ and $\mathcal R_-(Z)$ be the suprema
+without the absolute value, using respectively the given signs
+and their negatives. Both are nonnegative by evaluation at zero,
+and they have the same distribution. Hence
+$\E_\epsilon\mathcal R(Z)^2\le2\E_\epsilon\mathcal R_+(Z)^2$.
+
+For independent standard normal vectors $g_i$ in the row blocks,
+\[
+ \norm{Z_i u}=\sqrt{\pi/2}\,\E_g|g_i^tZ_i u|.
+\]
+Move the supremum inside the Gaussian expectation to bound
+$\E_\epsilon\mathcal R_+(Z)$. We explain the sign contraction
+used next. With the other signs and the normal vectors fixed,
+write $F(u)$ for the other summands and $x(u)=g_i^tZ_i u$.
+Averaging the sign $\epsilon_i$ gives
+\begin{align*}
+ &\E_{\epsilon_i}\sup_{\norm u\le1}
+       \{F(u)+\epsilon_i d_i|x(u)|\}\\
+ &\quad=\frac12\sup_{\norm u,\norm w\le1}
+       \{F(u)+F(w)+d_i(|x(u)|-|x(w)|)\}\\
+ &\quad\le\frac12\sup_{\norm u,\norm w\le1}
+       \{F(u)+F(w)+d_i|x(u)-x(w)|\}.
+\end{align*}
+Swapping $u,w$ if necessary shows that the last expression is
+the same average with $x(u)$ in place of $|x(u)|$. Iteration
+over the signs reduces the upper bound for the mean to
+$\sqrt{\pi/2}$ times the mean of
+$\norm{\sum_i\epsilon_i d_i Z_i^tg_i}$. Its mean square before
+the factor $\pi/2$ is $\sum_i d_i^2\norm{Z_i}_F^2$.
+
+For the variance, reveal the signs one at a time and take the
+successive conditional expectations of $\mathcal R_+(Z)$.
+Their differences are orthogonal in $L^2$. Changing the $i$th
+sign changes the supremum by at most $2d_i\norm{Z_i}$, which
+also bounds the corresponding difference. Consequently
+\[
+ \operatorname{Var}_\epsilon(\mathcal R_+(Z))
+ \le4\sum_i d_i^2\norm{Z_i}^2
+ \le4\sum_i d_i^2\norm{Z_i}_F^2.
+\]
+Together with the mean bound this proves \eqref{eq:sign}.
+
+\paragraph{Discarding small singular values.}
+The following argument applies to $M$ and to each fixed
+rectangular restriction used below. For this paragraph write
+$M$ for either such matrix. Let
+\[
+ h=2+\lceil\log_2(2v)\rceil,\qquad \tau=2\Lambda_h,
+\]
+and let $M_>$ retain the singular values of $M$ strictly above
+$\tau$, setting the others to zero. If $M=\Pi_{\mathcal I}M$,
+every left singular vector with positive singular value belongs
+to $\operatorname{ran}M\subseteq\operatorname{ran}\Pi_{\mathcal I}$.
+Thus $M_{>}=\Pi_{\mathcal I}M_{>}$, and rows outside
+$\mathcal I$ contribute zero to both $\mathcal R(M)$ and
+$\mathcal R(M_{>})$.
+By scalar comparison on the left singular vectors,
+\[
+ M_>M_>^*\preceq \tau^{2-2h}(MM^*)^h.
+\]
+
+Start with an orthonormal basis of block $i$ embedded by $E_i$.
+The first multiplication by $M^*$ has total squared length at
+most $\norm{HE_i}_F^2$, since it deletes entries from the
+corresponding block column of $H^*=H$. Each resulting column
+has degree at most one. Alternate multiplication by $M$ and
+$M^*$ for another $h-1$ steps. Equation
+\eqref{eq:stabledegree} applies at every step and the final
+squared Frobenius norm is
+$\tr(E_i^*(MM^*)^h E_i)$. Therefore
+\begin{align*}
+ \E\tr(E_i^*(MM^*)^h E_i)
+ &\le\Lambda_h^{2h-2}\norm{HE_i}_F^2,\\
+ \E\sum_i d_i^2\norm{E_i^*M_>}_F^2
+ &\le 4^{1-h}\sum_i d_i^2\norm{HE_i}_F^2\\
+ &\le 4^{1-h}vD^2.
+\end{align*}
+Indeed $h\ge3+\log_2 v$, so $4^{1-h}v\le1/(16v)$.
+
+The reverse triangle inequality in each row and
+$W(M-M_>)\le D\tau$ imply
+\[
+ \mathcal R(M)\le D\tau+\mathcal R(M_>).
+\]
+Applying \eqref{eq:sign} conditionally on $M_>$ gives
+\begin{equation}\label{eq:fluct}
+ \bigl(\E_{U,\epsilon}\mathcal R(M)^2\bigr)^{1/2}
+ \lesssim D\bigl(b+\log(1+\log v)\bigr).
+\end{equation}
+Here $\log(1+h)\lesssim1+\log(1+\log v)$ and
+$1+p\ell\lesssim b$.
+
+\paragraph{Conditional mean.}
+Remove all row indices in the set
+\[
+ \mathcal H=\{i\mid\norm{HE_i}_F^2>n^2v\},
+\]
+including those of weight zero. The budget gives
+$\sum_{i\in\mathcal H}d_i^2\le D^2/n^2$. The contribution of
+these rows to $W(M)$ is bounded deterministically by
+\[
+ \left(\sum_{i\in\mathcal H}d_i^2\right)^{1/2}\norm M
+ \lesssim D\ell/n,
+\]
+using \eqref{eq:det} after sorting.
+
+Color each index independently as a row or a column, with equal
+probabilities, independently of the labels. Keep the rectangle
+whose row indices $\mathcal I$ are the nonremoved indices of
+row color and whose column indices $\mathcal J$ have column
+color. Each eligible off-diagonal block survives with probability
+$1/4$, and the diagonal blocks vanish. Thus the matrix with
+heavy rows removed is four times the conditional mean of these
+rectangles over the coloring. Convexity of $W$ and Jensen's
+inequality for the square reduce the desired bound to a uniform
+bound for each fixed coloring, with a factor four in root mean
+square.
+
+Fix a coloring. For the remainder of the proof write
+\[
+ M=\Pi_{\mathcal I}(\Tri_\sigma H)\Pi_{\mathcal J},
+ \qquad
+ J=\Pi_{\mathcal I}(\Tri H)\Pi_{\mathcal J}.
+\]
+By symmetry of $H$ and the row removal,
+\begin{equation}\label{eq:jf}
+ \norm J_F^2
+ \le\sum_{i\in\mathcal I}\norm{E_i^*H}_F^2
+ =\sum_{i\in\mathcal I}\norm{HE_i}_F^2
+ \le n^3v.
+\end{equation}
+
+Condition on $(U_j)_{j\in\mathcal J}$. The remaining random
+row blocks $M_i$, $i\in\mathcal I$, are independent, each
+depending on its own row label. Write $\E_{\rm row}$ for this
+conditional expectation and let
+\[
+ m_i(u)=\E_{\rm row}\norm{M_i u}.
+\]
+For the centered part define
+\[
+ S(M)=\sup_{\norm u\le1}
+ \left|\sum_{i\in\mathcal I}d_i
+       \bigl(\norm{M_i u}-m_i(u)\bigr)\right|.
+\]
+Using independent copies of the row labels with the same
+column labels gives a conditionally independent copy $M'$.
+By Jensen's inequality,
+\[
+ \E_{\rm row}S(M)^2
+ \le \E_{\rm row,row'}
+ \sup_{\norm u\le1}
+ \left|\sum_i d_i\bigl(\norm{M_i u}-\norm{M'_i u}\bigr)\right|^2.
+\]
+The conditional law is invariant under swapping each pair of
+rows independently. Insert independent signs in the last sum,
+split the signed difference, and apply the triangle inequality
+in $L^2$. After integrating over the column labels this gives
+\[
+ (\E S(M)^2)^{1/2}
+ \le2\bigl(\E_{U,\epsilon}\mathcal R(M)^2\bigr)^{1/2}.
+\]
+The right side is controlled by \eqref{eq:fluct}.
+
+For the mean part Cauchy--Schwarz and Jensen give
+\[
+ \sup_{\norm u\le1}\sum_i d_i m_i(u)\le D\sqrt{V_0},
+ \qquad
+ V_0=\sup_{\norm u\le1}\E_{\rm row}\norm{Mu}^2.
+\]
+Let $P_a$ project onto column blocks in $\mathcal J$ of label
+$a$. In the expectation of the sum of squared row norms we may
+use a common uniform row label, since only the separate row
+marginals enter the sum. With
+$H_{\mathcal I,\mathcal J}=\Pi_{\mathcal I}H\Pi_{\mathcal J}$
+this gives
+\begin{align*}
+ \E_{\rm row}\norm{Mu}^2
+ &=p\sum_{a=1}^k
+   \norm{H_{\mathcal I,\mathcal J}
+             \sum_{c<a}P_cu+JP_a u}^2\\
+ &\le 2\norm u^2+2p\sum_{a=1}^k\norm{JP_a u}^2.
+\end{align*}
+The projections $P_a$ are mutually orthogonal, and hence
+\[
+ \sum_a\norm{JP_a u}^2
+ \le\max_a\norm{JP_a}^2\sum_a\norm{P_a u}^2
+ \le\max_a\norm{JP_a}^2\norm u^2.
+\]
+It follows that
+\begin{equation}\label{eq:mean}
+ V_0\le2+2p\max_a\norm{JP_a}^2.
+\end{equation}
+
+\paragraph{Column selection.}
+We prove
+\begin{equation}\label{eq:selection}
+ \left(\E\max_{1\le a\le k}\norm{JP_a}^2\right)^{1/2}
+ \lesssim 1+\sqrt p\,\ell+
+              \log\bigl(2+\lceil\log(2n^3v)\rceil\bigr).
+\end{equation}
+Only the column labels $(U_j)_{j\in\mathcal J}$ are random in
+this estimate. For vectors in either the row space
+$\operatorname{ran}\Pi_{\mathcal I}$ or the column space
+$\operatorname{ran}\Pi_{\mathcal J}$, degree counts all these
+labels in each summand, with no self label excluded.
+On both spaces use the orthogonal expansion
+$f=\sum_{S\subseteq\mathcal J}f_S$ obtained by averaging or
+centering in every column label.
+If $f$ has degree at most $q$, then $f_S=0$ for $|S|>q$ and
+\[
+ \sum_S\E\norm{f_S}^2=\norm f_2^2.
+\]
+
+For the output block $j\in\mathcal J$ of $P_aJ^*f$ write
+\[
+ h_j^0=\sum_{S\not\ni j}E_j^*J^*f_S,\qquad
+ h_j^1=\sum_{S\ni j}E_j^*J^*f_S.
+\]
+The block is $\one_{\{U_j=a\}}(h_j^0+h_j^1)$. The first sum
+is independent of $U_j$. Orthogonality of the pieces before
+selection gives
+\begin{align*}
+ \sum_{j\in\mathcal J}\E\norm{\one_{\{U_j=a\}}h_j^0}^2
+ &=p\sum_S\sum_{j\in\mathcal J\setminus S}
+                     \E\norm{E_j^*J^*f_S}^2\\
+ &\le p\norm J^2\norm f_2^2.
+\end{align*}
+For the second sum first drop the selection and then use
+orthogonality. Thus
+\begin{align*}
+ \sum_{j\in\mathcal J}\E\norm{\one_{\{U_j=a\}}h_j^1}^2
+ &\le\sum_S\sum_{j\in S}\E\norm{E_j^*J^*f_S}^2\\
+ &=\sum_S\E\norm{\Pi_SJ^*f_S}^2\\
+ &\le C^2(1+\log(1+q))^2\norm f_2^2.
+\end{align*}
+In the last line use $\norm{\Pi_SJ^*}=\norm{J\Pi_S}$ and
+\eqref{eq:rectangle} with at most $q$ selected column blocks.
+
+Combining the two estimates with $\norm J\lesssim\ell$ proves
+\begin{equation}\label{eq:seldegree}
+ \norm{P_aJ^*f}_2
+ \le C\bigl(1+\sqrt p\,\ell+\log(1+q)\bigr)\norm f_2.
+\end{equation}
+Both $P_aJ^*$ and $JP_a$ increase this full-label degree by
+at most one. For an input of degree at most $q$ to $JP_a$, its
+output belongs to degrees at most $q+1$. Project a dual test
+column onto those degrees before applying \eqref{eq:seldegree}
+to the adjoint. This gives the corresponding bound for $JP_a$
+with $q+1$ in place of $q$.
+
+Set
+\[
+ r=\lceil\log(2n^3v)\rceil,\qquad
+ C_r=C'\bigl(1+\sqrt p\,\ell+\log(2+r)\bigr)\ge1,
+\]
+where $C'$ is sufficiently large. Take the orthonormal basis
+of the column space formed by the union of orthonormal bases
+of its individual blocks. Starting with this basis, alternate
+$JP_a$ and $P_aJ^*$ for a total of $r$ multiplications. The
+first output for a basis vector in block $j$ depends only on
+$U_j$. More generally, for any fixed column $e$,
+\[
+ JP_a e=\sum_{j\in\mathcal J}
+                 \one_{\{U_j=a\}}J\Pi_j e
+\]
+has degree at most one by additivity. The block basis makes the
+first squared Frobenius cost especially transparent,
+\[
+ \E\norm{JP_a}_F^2=p\norm J_F^2.
+\]
+At each of the remaining $r-1$ multiplications the input has
+degree at most $r-1$, so the product-space norm increases by a
+factor at most $C_r$. The sum of squared lengths after the
+$r$ multiplications is $\tr((P_aJ^*JP_a)^r)$. Consequently
+\begin{align*}
+ \E\max_a\norm{JP_a}^{2r}
+ &\le\sum_{a=1}^k\E\tr((P_aJ^*JP_a)^r)\\
+ &\le kp\norm J_F^2 C_r^{2r-2}
+ \le n^3v C_r^{2r-2},
+\end{align*}
+using \eqref{eq:jf}. The $L^2$ norm of $\max_a\norm{JP_a}$
+is at most its $L^{2r}$ norm since $r\ge1$. Taking the $2r$th
+root and using $(n^3v)^{1/(2r)}\le e^{1/2}$ proves
+\eqref{eq:selection}.
+
+Finally,
+\begin{align*}
+ \log\bigl(2+\lceil\log(2n^3v)\rceil\bigr)
+ &\lesssim 1+\log(1+\log n)+\log(1+\log v),\\
+ \sqrt p\,\log(1+\log n)&\lesssim1+p\log n.
+\end{align*}
+For the second line one may use $\log(1+x)\le\sqrt x$ for
+$x\ge0$ and $2\sqrt{p\log n}\le1+p\log n$.
+Equations \eqref{eq:mean} and \eqref{eq:selection} now give
+\[
+ (\E V_0)^{1/2}\lesssim b+\log(1+\log v).
+\]
+Combining this with the centered estimate, the coloring
+reduction and the discarded rows yields
+\[
+ (\E W(M)^2)^{1/2}
+ \lesssim D\bigl(b+\log(1+\log v)\bigr)
+\]
+for the original matrix. The deterministic bound
+$W(M)\le D\norm M\lesssim D\ell$ also holds. Taking the
+smaller of the two bounds gives $O(DB)$ by \eqref{eq:scales}.
+\end{proof}
+
+\section{One draw for all sweeps}
+
+We apply the weighted estimate to two block methods. A sweep
+visits every block once. The order is sampled once by the stable
+sort of Section~2 and is reused in every sweep. Our error measure
+allows the initial point to be chosen after this order is known.
+
+\paragraph{Related convergence results.}
+Zhou \cite[Section~5]{zhou} gives examples of slow convergence
+for Gauss--Seidel-type iterations. Sun and Hong
+\cite[eqs.~(8)--(10) and Theorem~2.1, eq.~(19)]{sh} obtain
+cyclic block proximal-gradient bounds with a squared logarithmic
+factor for composite least squares and common denominator $L$.
+Beck, Pauwels and Sabach
+\cite[Theorem~4.13 and Section~5.2]{bps} analyze block
+conditional gradients and allow arbitrary sweep permutations.
+Braun, Halbey, Pokutta and Woodstock
+\cite[Assumption~1.1, Algorithm~3 and Corollary~2.2]{braun}
+treat simultaneous componentwise short steps and repeated
+cyclic activation.
+
+Wright and Lee \cite[Theorem~3.9]{wl} analyze fresh random
+permutations on a particular family of quadratics. Li and Sun
+\cite[eqs.~(2.7), (2.11), (2.14) and Theorem~3.2]{ls} assume
+strong convexity and independent uniform permutations across
+sweeps, with the supremum over initial conditions outside the
+expectation.
+
+We study the established updates specified below under the
+weighted budget \eqref{eq:budget}. The distinction between a
+fixed initial point and an order-dependent initial point enters
+through
+\[
+ \sup_{x^0}\E_\sigma h_t(x^0,\sigma)
+ \le \E_\sigma\sup_{x^0}h_t(x^0,\sigma).
+\]
+The permutation construction in the lower bound uses the
+freedom on the right. Our rates concern a single reused order
+and do not establish a performance separation from independent
+reshuffling.
+
+\subsection*{Problems, updates and quantifiers}
+
+Let
+\[
+ f(x)=\tfrac12\langle x,Qx\rangle+\langle c,x\rangle,
+ \qquad 0\preceq Q\preceq LI,\qquad L>0
+\]
+on a finite-dimensional real Euclidean block space as in
+Section~2. The supplied bound $L$ need not be the smallest
+possible bound.
+
+For proximal updates the objective is
+\[
+ \Phi(x)=f(x)+\sum_i\psi_i(x_i),
+\]
+where each $\psi_i$ is a proper closed convex function with
+bounded effective domain. Define
+$D_i=\diam(\dom\psi_i)$.
+
+For Frank--Wolfe (FW) updates minimize $f$ over a product of
+nonempty compact convex sets. Block $i$ is an orthogonal direct
+sum of $s_i$ factor spaces, where $s_i$ is a positive integer.
+Its feasible set is the product of the factor sets $C_{i\ell}$,
+$1\le\ell\le s_i$.
+Write $\Phi$ for $f$ plus the indicator of the product, where
+the indicator is zero on the product and $+\infty$ elsewhere.
+In this case define
+\[
+ D_i^2=\sum_{\ell=1}^{s_i}\diam(C_{i\ell})^2.
+\]
+For both methods require $D^2=\sum_i D_i^2>0$.
+A feasible point means a point of finite objective value.
+The objective has a minimum. In the proximal case the bounded
+effective domains and lower semicontinuity give compact nonempty
+sublevel sets at finite feasible levels. In the FW case the
+feasible product is compact.
+
+Let $Q_{ij}=E_i^*QE_j$ and define the off-block part
+\begin{equation}\label{eq:off}
+ H=Q/L-\sum_i\Pi_i(Q/L)\Pi_i.
+\end{equation}
+Both terms on the right are positive contractions. Their
+difference is self-adjoint and lies between $-I$ and $I$, so
+$H$ is a contraction with zero diagonal blocks. Impose
+\eqref{eq:budget} on this $H$, using the weights $d_i=D_i$
+in Section~2.
+
+Each sweep uses a common multiplier $d\ge1$ and denominator
+$a=dL$ for all its visits. The multiplier may change between
+sweeps. At a visit to block $i$ let $g_i$ be the partial gradient
+of $f$ at the current point, before that block is changed.
+
+For the proximal method choose the displacement $z_i$ minimizing
+\begin{equation}\label{eq:model}
+ \langle g_i,z_i\rangle+\frac a2\norm{z_i}^2
+       +\psi_i(x_i+z_i)-\psi_i(x_i).
+\end{equation}
+Here $x_i$ is the previsit block value. The objective in
+\eqref{eq:model} is strongly convex and attains its unique
+minimum.
+
+For the FW method find, for each factor of the visited block,
+a linear minimizer
+\[
+ w_{i\ell}\in\arg\min_{w\in C_{i\ell}}
+                       \langle g_{i\ell},w\rangle.
+\]
+Minimize the quadratic model
+$\langle g_i,z_i\rangle+a\norm{z_i}^2/2$ over the product of
+segments
+\[
+ z_{i\ell}=\gamma_{i\ell}(w_{i\ell}-x_{i\ell}),
+ \qquad 0\le\gamma_{i\ell}\le1.
+\]
+All factors use the same previsit gradient and are updated
+simultaneously. A factor with zero gradient or zero direction
+stays fixed. Any fixed rule for choosing among linear minimizers
+may be used. The bounds below hold for every such rule.
+
+We work in exact real arithmetic and assume exact access to
+block gradients and the required block minimization and linear
+minimization oracles. We count completed sweeps, so $t$ sweeps
+use $nt$ block visits.
+The FW visit uses one linear minimization per active factor and
+a scalar minimization on each resulting segment. The proximal
+visit uses the exact block minimization in \eqref{eq:model}.
+We place no uniform bound on the arithmetic cost of these
+operations, of selecting the multipliers or of representing a
+block. The rates are iteration bounds, with no assertion about
+bit complexity or running time.
+
+Write $\mathfrak P(n,k,v)$ for the admissible problems for
+one of the two methods, allowing arbitrary finite block
+dimensions subject to the assumptions above. For a problem
+$\mathcal P$ put
+\[
+ h(x)=\Phi(x)-\min\Phi,\qquad
+ \mathcal X_0(\mathcal P)=
+ \{x\in\dom\Phi\mid h(x)\le LD^2\}.
+\]
+Let $h_t$ denote the gap after $t$ sweeps. An admissible policy
+$\mathfrak d$ selects a finite multiplier at least one at the
+beginning of each sweep. It may use the problem, the horizon,
+the observed order, the start and the preceding history.
+For a constant policy identify $\mathfrak d$ with its
+multiplier. The constant choice $d=B$ uses the scale determined
+by $n,k$ and the supplied budget bound $v$ in
+\eqref{eq:scales}. In both values below the problem is fixed
+before the order is sampled. Define
+\begin{equation}\label{eq:value}
+ \mathcal V_t(\mathfrak d)=
+ \sup_{\mathcal P\in\mathfrak P(n,k,v)}
+ \E_\sigma\left[
+   \sup_{x^0\in\mathcal X_0(\mathcal P)}
+   \frac{h_t(\mathcal P,\sigma,x^0,\mathfrak d)}{LD^2}
+ \right].
+\end{equation}
+We also use the value with the multiplier sequence optimized
+after the problem, order and start have all been fixed,
+\begin{equation}\label{eq:inner}
+ \begin{split}
+ \mathcal U_t={}&
+ \sup_{\mathcal P\in\mathfrak P(n,k,v)}
+ \E_\sigma\left[
+   \sup_{x^0\in\mathcal X_0(\mathcal P)}
+   \inf_{\boldsymbol d\in[1,\infty)^t}
+   \frac{h_t(\mathcal P,\sigma,x^0,\boldsymbol d)}{LD^2}
+ \right].
+ \end{split}
+\end{equation}
+The order distribution has finite support, so the expectations
+of these suprema are well defined. For a fixed problem, order
+and start, the multipliers generated by any history-dependent
+policy form one of the sequences in \eqref{eq:inner}.
+
+\begin{theorem}\label{thm:sweeps}
+For either method, with $n\ge1$, $1\le k\le n$, $v\ge1$ and
+integer $t\ge1$, the values over arbitrary finite block
+dimensions subject to \eqref{eq:budget} satisfy
+\[
+ \mathcal V_t(1)\asymp\min\{1,B^2/t\}.
+\]
+For optimized sweep multipliers,
+\[
+ \min\{1,B/t\}
+ \lesssim\mathcal U_t
+ \le\inf_{\mathfrak d}\mathcal V_t(\mathfrak d)
+ \le\mathcal V_t(B)
+ \lesssim\min\{1,B/t\}.
+\]
+All comparison constants are absolute. The lower bound for
+$\mathcal U_t$ uses a start that works simultaneously for every
+admissible multiplier sequence. The problems for the two lower
+bounds may differ.
+\end{theorem}
+
+\begin{proof}
+We first prove the upper bounds for each fixed order and start
+in terms of the weighted triangular norm.
+
+\paragraph{Decrease during one sweep.}
+Let $x$ be the point at the beginning of a sweep and $x+z$ its
+endpoint. Each block is visited once, so its previsit value is
+$x_i$. Put
+\[
+ M=\Tri_\sigma H,\qquad Z=\frac{W(M)}D,\qquad
+ u=\frac{\norm z}D,
+\]
+and use the normalized quantities
+\[
+ \rho=\frac{h(x)}{LD^2},\qquad
+ \Delta=\frac{\Phi(x)-\Phi(x+z)}{LD^2}.
+\]
+For every $0\le\alpha\le1$ we claim
+\begin{equation}\label{eq:sweep}
+ \frac{du^2}{2}\le\Delta,\qquad
+ \alpha\rho\le\Delta+\frac{d\alpha^2}{2}+\alpha Zu.
+\end{equation}
+
+At each visit the actual change of the quadratic uses the
+Hessian block $Q_{ii}\preceq LI\preceq aI$. Thus the model
+majorizes the actual change, including any coupling between
+factors of a single FW block. The model is $a$-strongly convex
+in the displacement on its convex feasible set. Zero
+displacement is feasible and gives model value zero. Comparing
+the minimizer with zero by strong convexity shows that the
+model decrease is at least $a\norm{z_i}^2/2$. Summing gives
+the first inequality of \eqref{eq:sweep}.
+
+For the second inequality let $x^\star$ be an optimum. In the
+proximal model test the displacement $\alpha(x_i^\star-x_i)$
+and use convexity to interpolate the penalty. In the FW model
+test the fraction $\alpha$ of each direction to its linear
+minimizer. The resulting linear terms are no greater than those
+for $\alpha(x_i^\star-x_i)$. At a stationary factor one may
+use zero displacement, since the current point minimizes the
+linear term on that factor. In either model the squared test
+displacement in block $i$ is at most $\alpha^2D_i^2$.
+
+Stacking the actual previsit gradients gives
+\[
+ g=\nabla f(x)+LMz,
+\]
+since precisely the preceding blocks have already moved.
+Convexity of $f$ bounds the sum of the initial linear terms
+and the interpolated penalty differences by $-\alpha h(x)$.
+The change in the linear terms due to the earlier updates has
+absolute value at most
+\begin{align*}
+ \alpha L\sum_i\norm{M_i z}\norm{x_i^\star-x_i}
+ &\le\alpha L\sum_i D_i\norm{M_i z}\\
+ &\le\alpha L W(M)\norm z.
+\end{align*}
+The total quadratic model term is at most $a\alpha^2D^2/2$.
+Comparison with the actual decrease and division by $LD^2$
+prove the second inequality of \eqref{eq:sweep}.
+
+The initial budget and monotonicity give $0\le\rho\le1$ at the
+start of every sweep. For $\rho>0$ choose
+$\alpha=\rho/(d+Z)\in[0,1]$. If $\Delta<d\alpha^2/2$, the
+first inequality in \eqref{eq:sweep} implies $u<\alpha$.
+The second would then give
+\[
+ \alpha\rho<(d+Z)\alpha^2=\alpha\rho,
+\]
+a contradiction. Hence
+\begin{equation}\label{eq:decrease}
+ \Delta\ge\frac{d\rho^2}{2(d+Z)^2}.
+\end{equation}
+
+For a constant multiplier the same $d$ and $Z$ apply throughout.
+Whenever the next normalized gap $\rho'=\rho-\Delta$ is
+positive,
+\[
+ \frac1{\rho'}-\frac1\rho
+ =\frac{\Delta}{\rho\rho'}
+ \ge\frac{\Delta}{\rho^2}
+ \ge\frac{d}{2(d+Z)^2}.
+\]
+If a gap becomes zero it remains zero. Summing the reciprocal
+increments therefore gives
+\begin{equation}\label{eq:uppergap}
+ \frac{h_t}{LD^2}
+ \le\min\left\{1,\frac2t
+          \left(d+2Z+\frac{Z^2}{d}\right)\right\}.
+\end{equation}
+The bound is independent of the admissible start. By
+Theorem~\ref{thm:weighted}, $\E Z^2\lesssim B^2$ and
+$\E Z\lesssim B$. Taking the start supremum, expectation and
+problem supremum in \eqref{eq:uppergap}, with $d=1$ or $d=B$,
+proves the asserted upper bounds. If only a deterministic
+upper bound $\widehat B\ge B$ is known, the same estimate gives
+$\mathcal V_t(\widehat B)\lesssim\min\{1,\widehat B/t\}$.
+This recovers the stated order in $B$ whenever
+$\widehat B\lesssim B$. The middle inequalities of the theorem
+follow directly from \eqref{eq:value} and \eqref{eq:inner}.
+
+\paragraph{A slow direction.}
+We develop a lower-bound construction for both methods.
+Identify each complex coordinate with a real plane, using the
+real inner product $\operatorname{Re}(x^*y)$. A complex
+Hermitian matrix represents a real symmetric matrix with the
+same operator norm and with each eigenvalue repeated twice.
+
+In the lower-bound examples we use indicator penalties for the
+proximal method and one factor per block for FW.
+First work on the active subspace of $N$ disks of radius
+$1/\sqrt N$, one per block. Then $D^2=4$. Set $L=2$ and take
+the objective $x^*Qx/2$, where
+\begin{equation}\label{eq:slowQ}
+ Q_{jj}=1,\qquad
+ \mu I\preceq Q\preceq2I,\qquad
+ Q\xi_N=\mu\xi_N,\qquad 0<\mu\le\tfrac12.
+\end{equation}
+The optimum is zero and the constant unit start $\xi_N$ has
+gap $\mu/2$. For the chosen order put
+\[
+ T=\Tri_\sigma Q,\qquad K=\frac{T-T^*}{2\ii}.
+\]
+Suppose that, for a scale $R\ge1$ and absolute constants
+$c_1,C_1>0$, the order satisfies
+\begin{equation}\label{eq:slowK}
+ \xi_N^*K\xi_N\ge c_1 R,\qquad \norm K\le C_1R.
+\end{equation}
+We show how to choose $\mu$ so that the iterates retain a
+positive fraction of their initial squared length for $t$
+sweeps.
+
+Write $y=x+z$ for the result of one sweep with denominator
+$a=2d\ge2$. The stacked gradients satisfy
+\begin{align}
+ g&=Qx+Tz \notag\\
+  &=Qy+\left[-(Q+I)/2+\ii K\right]z,
+ \label{eq:stacked}
+\end{align}
+because $Q=I+T+T^*$. For both methods there are real scalars
+$\beta_j,\lambda_j$ such that
+\begin{equation}\label{eq:normal}
+ g_j+\beta_jz_j+\lambda_jy_j=0,\qquad
+ 0\le\beta_j\le2a,\qquad \lambda_j\ge0.
+\end{equation}
+For projection onto a disk the optimality condition of the
+proximal model gives \eqref{eq:normal} with $\beta_j=a$, since
+a normal to the disk at $y_j$ is a nonnegative multiple of
+$y_j$.
+
+For FW, if $g_j\ne0$, write $w$ for its linear minimizer on the
+disk. Then $g_j=-\lambda_jw$ with
+$\lambda_j=\sqrt N\,|g_j|$. When $w\ne x_j$ the minimizing
+fraction is
+\[
+ \gamma=
+ \min\left\{1,
+   \frac{\lambda_j\operatorname{Re}(\overline w(w-x_j))}
+        {a|w-x_j|^2}\right\}.
+\]
+The inequality
+\[
+ |w-x_j|^2\le2\operatorname{Re}(\overline w(w-x_j))
+\]
+follows from $|x_j|\le|w|$. Hence
+$\gamma\ge\min\{1,\lambda_j/(2a)\}$. Substituting
+$z_j=\gamma(w-x_j)$ and $y_j=x_j+z_j$ gives
+\[
+ \beta_j=\lambda_j(1-\gamma)/\gamma\in[0,2a]
+\]
+in \eqref{eq:normal}. If $g_j\ne0$ and $w=x_j$, take
+$\beta_j=0$ and $\lambda_j=\sqrt N\,|g_j|$. For $g_j=0$ both
+coefficients may be taken zero.
+
+Let $\mathcal B=\diag(\beta_j)$ and
+$\mathcal N=\diag(\lambda_j)$. Substitute \eqref{eq:stacked}
+into \eqref{eq:normal} and multiply by $y^*$. The term
+$y^*(Q+\mathcal N)y$ is real. Taking imaginary parts thus gives
+\[
+ |\operatorname{Re}(y^*Kz)|
+ \le \norm y\,\norm{\mathcal B-(Q+I)/2}\norm z.
+\]
+Every feasible vector has norm at most one by the disk radii.
+Using \eqref{eq:slowQ} and $\norm{\mathcal B}\le2a$ yields
+\begin{equation}\label{eq:imag}
+ |2\operatorname{Re}(y^*Kz)|\le(4a+3)\norm z.
+\end{equation}
+The direct bound on the left is $2C_1R\norm z$. Expanding
+the difference of quadratic forms around $y$ gives
+\begin{align*}
+ y^*Ky-x^*Kx&=2\operatorname{Re}(y^*Kz)-z^*Kz,\\
+ |y^*Ky-x^*Kx|
+ &\lesssim\min\{a,R\}\norm z+R\norm z^2.
+\end{align*}
+
+Denote the successive denominators and displacements by
+$a_r,z^{(r)}$, $1\le r\le t$. The initial objective is $\mu/2$,
+and the decrease in a sweep is at least
+$a_r\norm{z^{(r)}}^2/2$. Thus
+\[
+ \sum_{r=1}^t a_r\norm{z^{(r)}}^2\le\mu.
+\]
+By Cauchy--Schwarz,
+\begin{align*}
+ \sum_{r=1}^t\min\{a_r,R\}\norm{z^{(r)}}
+ &\le \left(\sum_{r=1}^t
+          \frac{\min\{a_r,R\}^2}{a_r}\right)^{1/2}\sqrt\mu\\
+ &\le\sqrt{tR\mu}.
+\end{align*}
+For the fixed choice $a_r=2$ the last estimate improves to
+$\sqrt{2t\mu}$. Also
+$\sum_r R\norm{z^{(r)}}^2\le R\mu/2$.
+It follows that the total change of the $K$-quadratic form is
+bounded by
+\[
+ \begin{cases}
+ C_2(\sqrt{t\mu}+R\mu),&a_r=2\text{ for all }r,\\
+ C_2(\sqrt{tR\mu}+R\mu),&a_r\ge2\text{ arbitrary}.
+ \end{cases}
+\]
+
+Choose a sufficiently small absolute constant $c_0>0$ and set
+\begin{equation}\label{eq:mu}
+ \mu=
+ \begin{cases}
+ c_0\min\{1,R^2/t\},&\text{for the fixed multiplier }1,\\
+ c_0\min\{1,R/t\},&\text{for arbitrary sweep multipliers}.
+ \end{cases}
+\end{equation}
+In either case the corresponding bound on the total change is
+at most $C_2(\sqrt{c_0}+c_0)R$, which we take to be at most
+$c_1R/2$, with $c_0\le1/2$. The final form is then at least
+$c_1R/2$. Since $\norm K\le C_1R$, the final vector satisfies
+\[
+ \norm{x^t}^2\ge\frac{c_1}{2C_1},\qquad
+ \frac{h_t}{LD^2}\ge\frac{\mu}{16}\norm{x^t}^2\gtrsim\mu.
+\]
+In the second case the argument applies simultaneously to all
+sweep multipliers. The parameter $\mu$ in each construction
+will be chosen before sampling the order.
+
+\paragraph{One seed, two enlargements.}
+We first construct a matrix satisfying \eqref{eq:slowQ} at size
+$m$ and having a large natural-order quadratic form. Use the
+imaginary witness $\Omega_m$ of \eqref{eq:witness} and let
+\[
+ P_\perp=I-\xi_m\xi_m^*,\qquad
+ \kappa=\frac{1-\mu}{1-1/m}.
+\]
+Set
+\begin{equation}\label{eq:seed}
+ Q_0=I+C=\mu I+
+        \kappa P_\perp(I+\Omega_m/4)P_\perp.
+\end{equation}
+We have $Q_0\xi_m=\mu\xi_m$. The remaining eigenvalues are
+between $\mu+3\kappa/4$ and $\mu+5\kappa/4$. In particular
+$\mu I\preceq Q_0\preceq2I$ for $m\ge3$. The matrix
+$P_\perp\Omega_mP_\perp$ is purely imaginary and Hermitian,
+so has zero diagonal. Each diagonal entry of $Q_0$ is
+$\mu+\kappa(1-1/m)=1$. Consequently $C$ has zero diagonal and
+$\norm C\le1$.
+
+The difference $\Omega_m-P_\perp\Omega_mP_\perp$ has rank
+at most two and norm at most two. Its Frobenius norm is
+therefore bounded by an absolute constant, and entry deletion
+does not increase that norm. The other terms of
+\eqref{eq:seed} are real. Using \eqref{eq:witness} gives
+\begin{align}
+ \operatorname{Im}\bigl(\xi_m^*(\Tri C)\xi_m\bigr)
+ &=\frac{\kappa}{4}\bigl(G_m+O(1)\bigr)
+ \gtrsim\log m, \label{eq:seedlower}\\
+ \norm{\Tri C}&\lesssim1+\log m.
+ \label{eq:seedupper}
+\end{align}
+The lower estimate holds for $m\ge m_0$ with an absolute
+$m_0\ge4$, uniformly in $0<\mu\le1/2$. The upper estimate is
+\eqref{eq:det}. For a matrix $T$ and $K=(T-T^*)/(2\ii)$ we
+have $\xi^*K\xi=\operatorname{Im}(\xi^*T\xi)$ and
+$\norm K\le\norm T$. Thus the seed supplies both ingredients
+of \eqref{eq:slowK} in natural order.
+
+\paragraph{Large column budget.}
+Suppose $A\ge A_0$ for a sufficiently large absolute constant
+$A_0$. Take
+\[
+ m=\min\{n,\lfloor\sqrt{\log v}\rfloor\}.
+\]
+By increasing $A_0$ we have $m\ge m_0$ and
+$\log m\asymp A$. Indeed the two possible logarithmic scales
+are $\log n$ and $\tfrac12\log\log v+O(1)$ in this range.
+Moreover,
+\[
+ \log(2m!)\le\log2+m\log m\le m^2\le\log v,
+\]
+so $2m!\le v$.
+
+Choose $R=\log m$ and use the appropriate value of $\mu$ from
+\eqref{eq:mu} in the seed. Form a direct sum with one copy of
+$Q_0$ for every permutation of the $m$ indices. In the copy
+indexed by an ordering, relabel the coordinates so that this
+ordering acts as natural order on the seed. Call each such
+copy a channel. Group all coordinates with the same block
+index into a single complex vector of dimension $m!$. On each
+of the $m$ resulting blocks use a Euclidean ball of radius
+$1/\sqrt m$. If $m<n$, add $n-m$ blocks with feasible set
+$\{0\}$ and extend the Hessian by zero on these blocks and
+all their interactions. The Hessian on the active space still
+lies between $\mu I$ and $2I$, and $D^2=4$.
+
+The real dimension of each active block is $2m!$. Since the
+off-block part of $Q/2$ is a contraction, its squared
+Frobenius norm on a block column is at most that dimension.
+Thus \eqref{eq:budget} holds. This is where unrestricted finite
+block dimensions enter the lower bound.
+
+After observing the relative order of the active indices, choose
+the channel matching that order. Start at $\xi_m$ in this
+channel and at zero in every other one. The gradient preserves
+the chosen channel when the other channels vanish. Projection
+onto a ball preserves it as well, and the linear minimizer for
+a nonzero gradient in that channel belongs to it. At a zero
+gradient the FW rule stays fixed. Hence both iterations reduce
+exactly to the disk iteration in that channel. Equations
+\eqref{eq:seedlower}--\eqref{eq:seedupper} give
+\eqref{eq:slowK} for every observed order. The start satisfies
+the initial gap budget and is independent of the multiplier
+sequence.
+
+\paragraph{Large contribution from ties.}
+Suppose $b\ge b_0$ for a sufficiently large absolute $b_0$.
+Let
+\[
+ m=\lfloor n^{1/3}\rfloor,\qquad h=m^2,\qquad N=mh=m^3.
+\]
+Choose $R=b$ and $\mu$ from \eqref{eq:mu} before sampling.
+Use the matrix $C$ from \eqref{eq:seed} at size $m$ and take
+\begin{equation}\label{eq:replicate}
+ Q=I_N+C\otimes\frac{\one_h\one_h^t}{h}.
+\end{equation}
+Each of the $m$ parent indices has $h$ consecutive copies in
+the original order. There is one complex disk of radius
+$1/\sqrt N$ at every active index. If $N<n$, add $n-N$ blocks
+with feasible set $\{0\}$ and extend the Hessian by zero on
+these blocks and all their interactions.
+
+On vectors constant within each parent the matrix in
+\eqref{eq:replicate} acts as $Q_0$, and on the orthogonal
+complement it acts as the identity. Since $C$ has zero
+diagonal, \eqref{eq:slowQ} holds on the active subspace and
+there are no interactions between distinct copies of one
+parent. The real squared Frobenius norm of each off-block
+column of $Q/2$ is at most
+\[
+ \frac{2}{4h}.
+\]
+Indeed a complex column of $C\otimes\one_h\one_h^t/h$ has
+squared length at most $1/h$, and realification doubles the
+squared Frobenius norm. This construction satisfies
+\eqref{eq:budget} for every $v\ge1$.
+
+For an active index $(\alpha,r)$ let $U_{\alpha,r}$ be its
+label. Define the $N$ by $km$ matrix $V$ with columns indexed
+by $(a,\beta)$, where $a$ is a label and $\beta$ a parent, by
+\[
+ V_{(\alpha,r),(a,\beta)}
+  =\sqrt{k/h}\,
+       \one_{\{U_{\alpha,r}=a\}}\one_{\{\alpha=\beta\}}.
+\]
+Put
+\[
+ \mathcal T=\frac1k\left(
+       \Tri(\one_k\one_k^t)\otimes C
+       +I_k\otimes(\Tri C)\right).
+\]
+On the active space, entry comparison gives
+\begin{equation}\label{eq:factor}
+ T=\Tri_\sigma Q=V\mathcal T V^*.
+\end{equation}
+For different labels the first summand selects their strict
+order and contributes the entry of $C$ divided by $h$. For
+equal labels the second summand selects natural parent order,
+since all copies of each parent were consecutive. The
+same-parent entries vanish because $C_{\alpha\alpha}=0$.
+
+Let $e=\xi_k\otimes\xi_m$. The first summand of $\mathcal T$
+has norm at most one, using
+$\norm{\Tri(\one_k\one_k^t)}\le\norm{\Tri(\one_k\one_k^t)}_F
+\le k$ and $\norm C\le1$. Its quadratic value at $e$ is real,
+since the scalar factor is real and $C$ is Hermitian. Hence
+\begin{align*}
+ \norm{\mathcal T}
+ &\le1+k^{-1}\norm{\Tri C}\lesssim b,\\
+ \operatorname{Im}(e^*\mathcal T e)
+ &=k^{-1}\operatorname{Im}
+               \bigl(\xi_m^*(\Tri C)\xi_m\bigr)
+ \gtrsim b.
+\end{align*}
+Here $b\ge b_0$ ensures $m\ge m_0$ and
+$(\log m)/k\asymp b$.
+
+Each row of $V$ has one nonzero entry, so $V^*V$ is diagonal
+and $Ve=\xi_N$. Its diagonal entry for $(a,\alpha)$ is $k/h$
+times the number of copies of parent $\alpha$ with label $a$.
+This count is binomial with parameters $h$ and $1/k$. The
+diagonal entry therefore has mean one and variance $(k-1)/h$.
+For $0<\eta<1$, Chebyshev's inequality and a union bound give
+\begin{equation}\label{eq:counts}
+ \Prob\{\norm{V^*V-I}>\eta\}
+ \le \frac{mk(k-1)}{h\eta^2}.
+\end{equation}
+On the complementary event, \eqref{eq:factor} gives
+\begin{align*}
+ \norm T&\le(1+\eta)\norm{\mathcal T},\\
+ |\xi_N^*T\xi_N-e^*\mathcal T e|
+ &=|e^*((V^*V)\mathcal T(V^*V)-\mathcal T)e|\\
+ &\le(2\eta+\eta^2)\norm{\mathcal T}.
+\end{align*}
+Choose a fixed $\eta>0$ small enough that the last error is
+at most half the lower bound on
+$\operatorname{Im}(e^*\mathcal T e)$. This choice uses only
+the absolute constants in the preceding two estimates for
+$\mathcal T$.
+
+To make the probability uniform, observe that $b\ge b_0$
+implies
+\[
+ \log n\ge b_0-1,\qquad
+ k\le\frac{\log n}{b_0-1}.
+\]
+For $b_0\ge2$ the right side of \eqref{eq:counts} is at most
+\[
+ \frac{(\log n)^2}{\lfloor n^{1/3}\rfloor\eta^2}.
+\]
+This is at most $1/2$ for all $n\ge\exp(b_0-1)$ upon increasing
+$b_0$ sufficiently. Thus \eqref{eq:slowK} holds with $R=b$
+and probability at least $1/2$. Although the count event is
+defined using the labels, \eqref{eq:slowK} depends only on
+the induced order. The start $\xi_N$ on the active space is
+fixed before sampling and satisfies the initial gap budget
+on every order. On the successful event the lower estimate
+following \eqref{eq:mu} holds, simultaneously for all multiplier
+sequences in the variable-multiplier case.
+
+\paragraph{Bounded scales and conclusion.}
+For the remaining bounded range use one active interval $[-1,1]$
+with $L=1$, initial point one and objective $x^2/(4t)$.
+If $n>1$, add $n-1$ blocks with feasible set $\{0\}$ and
+extend the Hessian by zero on these blocks and all their
+interactions. The off-block matrix vanishes and $D^2=4$.
+From a positive $x$, a sweep with multiplier $d\ge1$ produces
+\[
+ x^+=x\left(1-\frac1{2td}\right).
+\]
+This is the proximal step. For FW the linear minimizer is $-1$
+and the optimal fraction is $x/(2td(1+x))\le1$, giving the
+same step. For any sequence of sweep multipliers,
+\[
+ x^t\ge\left(1-\frac1{2t}\right)^t\ge\tfrac12
+\]
+by Bernoulli's inequality. The final normalized gap is at least
+$1/(64t)$ and the initial gap meets the budget.
+
+Since $A,b\ge1$ and $B=A+b-1$, one has
+$\max\{A,b\}\le B\le2\max\{A,b\}$. Choose a scale attaining
+the maximum. If it is at least its corresponding absolute
+threshold, use its construction above. Otherwise $B$ is bounded
+by an absolute constant and the interval example suffices.
+The large-budget construction succeeds for every order, and
+the replicated construction succeeds with probability at least
+$1/2$. All problems and values of $\mu$ were fixed before
+sampling. The selected starts work for the
+required multiplier choices on the successful orders, and gaps
+on the other orders are nonnegative. Taking the expectation and
+then the problem supremum gives the two lower bounds with the
+quantifiers in \eqref{eq:value} and \eqref{eq:inner}.
+\end{proof}
+
+\appendix
+\section{Scope and checks}
+
+Theorem~\ref{thm:uniform} uses the deterministic phase calculation
+and the random-label argument of Section~1 independently of the
+optimization application. Theorem~\ref{thm:sweeps} concerns the
+objective value at the end of a sweep. In its large-budget
+construction the real dimension $2m!$ of an active block is
+allowed to grow, and the start selects a channel after the
+order is observed. The lower bound does not assert the same
+dependence on $v$ under an additional fixed dimension limit.
+
+The tie construction uses disks of real dimension two. For a
+real matrix $T$ on scalar coordinates, $x^t(T-T^t)x=0$ for
+every real $x$, so the quadratic-form test in
+\eqref{eq:slowK} cannot directly give a positive lower bound
+on such vectors. The tie and interval constructions use the
+order-independent starts $\xi_N$ and $1$, respectively.
+Their respective lower bounds therefore also hold with the
+supremum over admissible starts outside the order expectation.
+
+The following examples explain the role of the initial gap
+restriction.
+
+\subsection*{The constant choice without an initial budget}
+
+Take $k=v=L=D=1$, one interval $[0,1]$ and singleton padding
+up to $n$ blocks. Then $B=1+\log n$. Fix $t\ge1$ and choose
+$n$ large enough that $B>4t$. On the interval take the linear
+objective
+\[
+ f(x)=\frac{B}{2t}x
+\]
+and start at one. The Hessian is zero, so the weighted budget
+holds. The initial gap is $B/(2t)>1=LD^2$. With denominator
+$dL=B$ both updates decrease $x$ by $1/(2t)$ per sweep up to
+the $t$th sweep. The remaining normalized gap is $B/(4t)$.
+For fixed $t$ it is unbounded as $n$ grows, whereas
+$\min\{1,B/t\}=1$. With multiplier one the first sweep reaches
+zero in this example.
+
+\subsection*{Even adaptive choices need an initial restriction}
+
+There is also a divergent one-sweep example for either method
+in which the denominator may be selected separately at every
+visit, subject only to being at least one.
+
+Use the imaginary witness of Section~1 at size $m$ and set
+\[
+ C=-\ii\Omega_m,\qquad J_0=\tfrac12\Tri C,\qquad
+ c=J_0\xi_m,\qquad r=|J_0|^t|c|.
+\]
+The matrix $C$ is a real skew-symmetric contraction. Absolute
+values of matrices and vectors here are taken entry by entry,
+so $r$ is componentwise nonnegative. By \eqref{eq:witness},
+\begin{equation}\label{eq:appendixc}
+ c^t\xi_m=\tfrac12\xi_m^t(\Tri C)\xi_m=G_m/2.
+\end{equation}
+
+Use $2m$ intervals $[0,1/\sqrt m]$ visited in the natural order
+$x_1,y_1,\ldots,x_m,y_m$, with $k=1$ and $L=v=1$. Order the
+coordinates algebraically as $w=(x,y)$ and take
+\[
+ Q=\tfrac12\begin{pmatrix}I&C^t\\ C&I\end{pmatrix},
+ \qquad
+ f(w)=\tfrac12w^tQw-r^tx-c^ty.
+\]
+The inequality
+$2|y^tCx|\le\norm x^2+\norm y^2$ implies
+$0\preceq Q\preceq I$. Each off-diagonal column has squared
+length at most $1/4$. Thus the budget holds and $D^2=2$.
+
+Start at zero, and let $x,y$ now denote the final vectors after
+one sweep. Write $u=\xi_m-x\ge0$ componentwise. At the visit
+to $y_j$, the coordinates $x_\ell$ with $\ell<j$ have their
+final values, the later coordinates are zero and $C_{jj}=0$.
+The current $y_j$ is still zero. The partial gradient is therefore
+\[
+ g_j=\tfrac12\sum_{\ell<j}C_{j\ell}x_\ell-c_j
+     =-(J_0u)_j.
+\]
+If $g_j\ge0$, both updates leave $y_j=0$. If $g_j<0$ and the
+denominator at that visit is $a_j\ge1$, both updates give
+\[
+ y_j=\min\{1/\sqrt m,(J_0u)_j/a_j\}
+ \le (|J_0|u)_j.
+\]
+For FW this follows because the segment from zero to the
+linear minimizer is the full interval. Thus, regardless of
+the earlier choices of denominators,
+\[
+ 0\le y\le |J_0|u,\qquad
+ c^ty\le |c|^t|J_0|u=r^tu.
+\]
+
+The feasible point $(\xi_m,\xi_m)$ has quadratic term $1/2$
+by skew symmetry of $C$. At the endpoint the quadratic term is
+nonnegative. Comparing with this feasible point and using
+\eqref{eq:appendixc} gives
+\begin{align*}
+ \frac{h_1}{LD^2}
+ &\ge\frac{r^tu+c^t\xi_m-c^ty-1/2}{2}\\
+ &\ge\frac{G_m-1}{4}.
+\end{align*}
+This tends to infinity with $m$. The same comparison at the
+initial point gives
+\[
+ h_0\ge r^t\xi_m+c^t\xi_m-\tfrac12
+      \ge (G_m-1)/2,
+\]
+so the initial restriction in Theorem~\ref{thm:sweeps} is
+violated for large $m$. In particular, dropping that restriction
+altogether precludes a uniform constant one-sweep bound even
+with visit-dependent denominators.
+
+\subsection*{Supplementary verification}
+
+A single standalone supplementary bundle is supplied with this
+preprint. It contains \texttt{Support.lean}, \texttt{Degree.lean}
+and \texttt{VERIFY.md}. The guide \texttt{VERIFY.md} gives the
+reproduction instructions, dependencies and scope of the checks.
+The mathematical arguments above are self-contained.
+
+The relevant items in \texttt{Support.lean} are
+\texttt{regroup} for compatibility and uniqueness in
+\eqref{eq:regroup} for distinct indices, and \texttt{once}
+for injectivity of deletion when self membership is fixed.
+For the axiom checks concerning these support statements,
+including propositional extensionality, classical choice and
+quotient soundness, see the supplementary bundle.
+
+In \texttt{Degree.lean}, the statements \texttt{expand},
+\texttt{parseval} and \texttt{low\_degree} concern the centered
+decomposition on a finite product for a scalar component.
+To relate that decomposition to the proof, fix the component
+and its self label, use the other indices as the product
+coordinates, and normalize the finite averaging kernel by the
+number of configurations. Summing the resulting squared-norm
+identities over scalar components and averaging over the self
+label gives \eqref{eq:orth}. The item \texttt{barrier}
+concerns the abstract projection recurrence used in the finite
+tail bounds, with the doubled space viewed as a real Hilbert
+space.
+
+The substitution of common outside labels, the rectangle
+operator bounds, the singular-vector construction and the
+connections between these ingredients are proved in the text.
+The supplementary formalizations cover selected lemmas. They
+do not establish the full tail, moment or optimization theorems.
+The finite numerical and combinatorial checks described in
+\texttt{VERIFY.md} concern particular identities and instances.
+
+\section*{Research disclosure}
+The author directed the research and selected its scope. AI agents
+developed the arguments, surveyed earlier work, prepared the computational
+checks and wrote the manuscript. Separate AI runs critically examined
+drafts. No independent human proof audit or external peer review is
+claimed. Priority remains unconfirmed. Finite checks cannot certify
+the general proofs. The Lean files establish selected lemmas only.
+
+\begin{thebibliography}{99}
+
+\bibitem{oz}
+P.~Oswald and W.~Zhou,
+Random reordering in SOR-type methods,
+\emph{Numerische Mathematik} \textbf{135} (2017), 1207--1220.
+\href{https://doi.org/10.1007/s00211-016-0829-7}
+{doi:10.1007/s00211-016-0829-7}.
+
+\bibitem{corr}
+P.~Oswald and W.~Zhou,
+Correction to \emph{Random reordering in SOR-type methods},
+\emph{Numerische Mathematik} \textbf{154} (2023), 521--525.
+\href{https://doi.org/10.1007/s00211-023-01365-9}
+{doi:10.1007/s00211-023-01365-9}.
+
+\bibitem{bt}
+J.~Bourgain and L.~Tzafriri,
+Invertibility of ``large'' submatrices with applications to the
+geometry of Banach spaces and harmonic analysis,
+\emph{Israel Journal of Mathematics} \textbf{57} (1987), 137--224.
+\href{https://doi.org/10.1007/BF02772174}
+{doi:10.1007/BF02772174}.
+
+\bibitem{zhou}
+W.~Zhou,
+Triangular truncation and its extremal matrices,
+\emph{Numerical Linear Algebra with Applications}
+\textbf{23} (2016), no.~4, 642--655.
+\href{https://doi.org/10.1002/nla.2045}
+{doi:10.1002/nla.2045}.
+
+\bibitem{zhou22}
+W.~Zhou,
+Properties and applications of a conjugate transform on
+Schatten classes,
+\emph{Journal of Inequalities and Applications} \textbf{2022},
+article~126.
+\href{https://doi.org/10.1186/s13660-022-02863-4}
+{doi:10.1186/s13660-022-02863-4}.
+
+\bibitem{kashin}
+B.~S.~Kashin,
+On some properties of matrices of bounded operators from the
+space $\ell_2^n$ to $\ell_2^m$ (in Russian, translated title),
+\emph{Izv. Akad. Nauk Arm. SSR Ser. Mat.}
+\textbf{15} (1980), no.~5, 379--394.
+\href{https://arar.sci.am/publication/122452}
+{Bibliographic record}.
+\href{https://homepage.mi-ras.ru/~kashin/download/22_1980_izv_an_assr.pdf}
+{Scanned original}.
+
+\bibitem{ll}
+Allison Lewko and Mark Lewko,
+Estimates for the square variation of partial sums of Fourier
+series and their rearrangements,
+preprint (2011),
+\href{https://arxiv.org/abs/1106.0871}{arXiv:1106.0871}.
+
+\bibitem{ml}
+Mark Lewko,
+On Kolmogorov's rearrangement problem and Garsia's conjecture,
+preprint (2026),
+\href{https://arxiv.org/abs/2609.18491}{arXiv:2609.18491}.
+
+\bibitem{wang}
+Zhonghan Wang,
+Sharp additive constants for prefix matrix factorizations and
+triangular truncation,
+preprint, December 2026.
+\href{https://hexagonmath.org/2612.05182}
+{hexagonmath.org document 2612.05182}
+(\href{https://hexagonmath.org/pdf/2612.05182}{PDF}),
+indexed at \href{https://aixiv.online/abs/2612.08018}
+{aixiv.online record 2612.08018}.
+
+\bibitem{bd}
+D.~Bayer and P.~Diaconis,
+Trailing the dovetail shuffle to its lair,
+\emph{Annals of Applied Probability} \textbf{2} (1992),
+294--313.
+
+\bibitem{es}
+B.~Efron and C.~Stein,
+The jackknife estimate of variance,
+\emph{Annals of Statistics} \textbf{9} (1981), 586--596.
+
+\bibitem{tropp}
+J.~A.~Tropp,
+Norms of random submatrices and sparse approximation,
+\emph{Comptes Rendus Math\'ematique} \textbf{346} (2008),
+1271--1274.
+
+\bibitem{sh}
+Ruoyu Sun and Mingyi Hong,
+Improved iteration complexity bounds of cyclic block coordinate
+descent for convex problems,
+preprint (2015),
+\href{https://arxiv.org/abs/1512.04680}{arXiv:1512.04680}.
+
+\bibitem{bps}
+Amir Beck, Edouard Pauwels and Shoham Sabach,
+The cyclic block conditional gradient method for convex
+optimization problems,
+preprint (2015),
+\href{https://arxiv.org/abs/1502.03716}{arXiv:1502.03716}.
+
+\bibitem{braun}
+Gabor Braun, Jannis Halbey, Sebastian Pokutta and Zev Woodstock,
+Flexible block-iterative analysis for the Frank--Wolfe algorithm,
+preprint (2024),
+\href{https://arxiv.org/abs/2409.06931}{arXiv:2409.06931}.
+The numbering cited here follows the Springer article,
+\href{https://doi.org/10.1007/s10957-026-03068-1}
+{doi:10.1007/s10957-026-03068-1}.
+
+\bibitem{wl}
+Stephen~J. Wright and Ching-Pei Lee,
+Analyzing random permutations for cyclic coordinate descent,
+preprint (2017),
+\href{https://arxiv.org/abs/1706.00908}{arXiv:1706.00908}.
+
+\bibitem{ls}
+Xiao Li and Ruoyu Sun,
+Tight complexity of randomly permuted coordinate descent,
+preprint (2026),
+\href{https://arxiv.org/abs/2612.09654}{arXiv:2612.09654}.
+
+\end{thebibliography}
+\end{document}

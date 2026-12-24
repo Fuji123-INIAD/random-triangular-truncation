@@ -1,0 +1,4 @@
+'expand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'parseval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'low_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'barrier' depends on axioms: [propext, Classical.choice, Quot.sound]

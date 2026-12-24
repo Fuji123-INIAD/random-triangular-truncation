@@ -1,0 +1,5 @@
+seeds 10, stable masks 400
+Walsh comparisons 6144, nonzero by rectangle [384, 384, 384, 384]
+disk sweeps 108
+six nonzero degree-raising compressions bounded by one
+signed identity on 16 configurations and six raising bounds
