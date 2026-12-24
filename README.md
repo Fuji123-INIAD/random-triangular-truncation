@@ -8,6 +8,8 @@ The order is random and the norm is taken before averaging. The optimization app
 
 **Research status.** AI systems did most of the proof development, testing and writing. Independent human verification is pending. This work has not received human peer review. Priority remains unresolved. [Contributions and review](AI.md)
 
+[Code: MIT](LICENSE) · [Paper and documentation: CC BY 4.0](LICENSE-docs) · [License scope](LICENSING.md)
+
 ## Abstract
 
 The largest expected norm of the strict lower triangle of a uniformly reordered Hermitian contraction is asymptotic to $\pi^{-1}\log\log n$, even for real symmetric inputs. We give uniform moment and quantile estimates and prove finite-dimensional minimaxity of the uniform order. We decompose each random vector component into terms and count the labels in each term, excluding the component's own label. A weighted estimate gives matching worst-case convergence rates for proximal block updates with separable convex penalties of bounded domain and block Frank–Wolfe updates on products of compact convex sets. The smooth part is a convex quadratic with Hessian $0\preceq Q\preceq LI$, where $L>0$. We reuse a single stable sort by independent uniform labels. The initial point may depend on the observed order, subject to $h(x^0)\le LD^2$, where $h$ is the objective gap and $D^2$ is the sum of squared block diameters. The worst case ranges over arbitrary finite block dimensions subject to a weighted Frobenius bound on the off-diagonal block columns of $Q/L$.
