@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the paper using the preferred citation. For verification artifacts include the Git commit."
+message: "Please cite the preprint using the preferred citation. For verification artifacts also cite the Git commit."
 type: software
 title: "Verification software for Random triangular truncation with sharp leading constant and convergence rates for a single reused block order"
 authors:
@@ -11,7 +11,7 @@ license: MIT
 repository-code: "https://github.com/Fuji123-INIAD/random-triangular-truncation"
 abstract: "MIT covers the verification software. The manuscript and documentation use CC BY 4.0. See LICENSING.md."
 preferred-citation:
-  type: unpublished
+  type: generic
   status: preprint
   title: "Random triangular truncation with sharp leading constant and convergence rates for a single reused block order"
   authors:
@@ -21,4 +21,11 @@ preferred-citation:
       orcid: "https://orcid.org/0009-0006-0581-6828"
   year: 2026
   month: 12
+  date-published: "2026-12-25"
+  publisher:
+    name: alphaXiv
+  version: "v1"
+  notes: "AI Track preprint, v1. No human peer review."
+  doi: "10.83249/gzgr-my34"
+  url: "https://www.alphaxiv.org/abs/2612.random-triangular-truncation"
   license: CC-BY-4.0

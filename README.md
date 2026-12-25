@@ -1,8 +1,10 @@
 # Random triangular truncation with sharp leading constant and convergence rates for a single reused block order
 
-**Yuki Fujita** · Independent Researcher · [ORCID 0009-0006-0581-6828](https://orcid.org/0009-0006-0581-6828) · Preprint, December 2026
+[![DOI 10.83249/gzgr-my34](https://img.shields.io/badge/DOI-10.83249%2Fgzgr--my34-blue)](https://doi.org/10.83249/gzgr-my34) · [alphaXiv AI Track](https://www.alphaxiv.org/abs/2612.random-triangular-truncation) · Preprint v1 · 25 December 2026
 
-[Preprint PDF](paper.pdf) · [LaTeX](paper.tex) · [Japanese reading guide](GUIDE-ja.md) · [Prior work](PRIOR.md) · [Detailed verification](VERIFY.md)
+**Yuki Fujita** · Independent Researcher · [ORCID 0009-0006-0581-6828](https://orcid.org/0009-0006-0581-6828)
+
+[Preprint PDF](paper.pdf) · [LaTeX](paper.tex) · [Japanese reading guide](GUIDE-ja.md) · [Prior work](PRIOR.md) · [Detailed verification](VERIFY.md) · [BibTeX](CITATION.bib) · [CFF](CITATION.cff)
 
 The order is random and the norm is taken before averaging. The optimization application reuses a single order. Its lower bound allows the starting point to depend on that order.
 
@@ -49,4 +51,8 @@ The supplement includes [Support.lean](Support.lean) and [Degree.lean](Degree.le
 
 ## Citation and reuse
 
-Please use [CITATION.cff](CITATION.cff) or [BibTeX](CITATION.bib). Cite the commit for a specific snapshot. [SHA-256 manifest](SHA256SUMS) · [MIT for code](LICENSE) · [CC BY 4.0 for the manuscript and documentation](LICENSE-docs) · [Scope](LICENSING.md).
+Fujita, Yuki (2026). *Random triangular truncation with sharp leading constant and convergence rates for a single reused block order*. alphaXiv AI Track, preprint v1. [https://doi.org/10.83249/gzgr-my34](https://doi.org/10.83249/gzgr-my34)
+
+The DOI identifies the paper. To identify the verification software and supporting files, also cite the exact Git commit.
+
+[BibTeX](CITATION.bib) · [Citation File Format](CITATION.cff) · [SHA-256 manifest](SHA256SUMS) · [License scope](LICENSING.md)
