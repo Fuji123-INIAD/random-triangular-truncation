@@ -1,18 +1,25 @@
 # Reproduction
 
-From this directory with CPython 3.12.3 and NumPy 2.2.6, run
+Run the checks in a clean checkout before rebuilding the PDF. The recorded runs used CPython 3.12.3 and NumPy 2.2.6. Use a Python 3.12 virtual environment because isolated mode excludes packages installed with `pip install --user`. From the repository root in a POSIX shell, run
 
 ```sh
-OPENBLAS_NUM_THREADS=1 python3 -I -B check.py
-pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
-pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
-pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
-pdfinfo paper.pdf
-pdftotext -layout paper.pdf -
-pdftoppm -scale-to 900 -gray paper.pdf render
+python3.12 -m venv ../.venv-truncation
+. ../.venv-truncation/bin/activate
+python3 -m pip install numpy==2.2.6
+python3 -IB -X utf8 verify.py
 ```
 
-Use an ordinary working copy for generated files. Compare stdout with results.txt. Do not disable assertions. The build used pdfTeX 1.40.25, TeX Live 2023/Debian. Font and timestamp differences can change PDF hashes. SHA256SUMS identifies the distributed snapshot. No network or data files are required.
+If the dependencies are already available in the active environment, run just the last command. Keep assertions enabled. The verifier checks `SHA256SUMS`, runs `check.py` with one OpenBLAS thread and compares its output with `results.txt`, allowing for line endings. Numerical libraries and platforms can affect rounding. The checks run offline and cover finite cases only.
+
+## Optional PDF build
+
+Run these commands in a separate working copy. Rebuilding overwrites `paper.pdf`. The distributed PDF was built with pdfTeX 1.40.25 (TeX Live 2023, Debian). Fonts and timestamps can change its checksum.
+
+```sh
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
+pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
+```
 
 ## Lean boundary
 

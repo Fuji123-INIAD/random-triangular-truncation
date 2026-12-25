@@ -22,16 +22,28 @@ The finite support and projection results are also accompanied by two partial Le
 
 ## Reproduction
 
-Use a clean copy. Check the distributed files before rebuilding the PDF. Use Python 3.12 with assertions enabled, with NumPy 2.2.6. A command-line replay is provided.
+Run the checks in a clean checkout before rebuilding the PDF. The recorded runs used CPython 3.12.3 and NumPy 2.2.6. Use a Python 3.12 virtual environment because isolated mode excludes packages installed with `pip install --user`. From the repository root in a POSIX shell, run
 
 ```sh
+python3.12 -m venv ../.venv-truncation
+. ../.venv-truncation/bin/activate
+python3 -m pip install numpy==2.2.6
 python3 -IB -X utf8 verify.py
+```
+
+If the dependencies are already available in the active environment, run just the last command. Keep assertions enabled. The verifier checks `SHA256SUMS`, runs `check.py` with one OpenBLAS thread and compares its output with `results.txt`, allowing for line endings. Numerical libraries and platforms can affect rounding. The checks run offline and cover finite cases only.
+
+### Optional PDF build
+
+Run these commands in a separate working copy. Rebuilding overwrites `paper.pdf`. The distributed PDF was built with pdfTeX 1.40.25 (TeX Live 2023, Debian). Fonts and timestamps can change its checksum.
+
+```sh
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
 pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode paper.tex
 ```
 
-The tests compare the recorded output with a fresh run, allowing differences in line endings. Numerical library and platform differences can affect rounded values. The PDF was built with pdfTeX and TeX Live 2023. Fonts and timestamps can change PDF hashes. The checksums identify the supplied version.
+### Lean supplement
 
 The supplement includes [Support.lean](Support.lean) and [Degree.lean](Degree.lean). The Lean checks are separate from the Python run. See [how to replay them](VERIFY.md#lean-boundary).
 

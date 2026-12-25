@@ -47,4 +47,4 @@ Here the initial point may depend on the observed order. The large-budget lower 
 
 ## Comparisons still open
 
-The statement of [Bourgain and Tzafriri, Theorem 8.4](https://doi.org/10.1007/BF02772174) requires a direct comparison of the norm, dimension and sampling law. The [Cologne thesis listing](https://numana.uni-koeln.de/qualifizierungsarbeiten/bachelorarbeiten) for March 2023 does not provide the proof needed to rule out overlap. Neither full passage was available for this comparison. An additional [Research Square lead](https://doi.org/10.21203/rs.3.rs-11357445/v1) has unverified bibliographic identity and content and is not used as evidence. No priority conclusion follows from these gaps.
+The statement of [Bourgain and Tzafriri, Theorem 8.4](https://doi.org/10.1007/BF02772174) requires a direct comparison of the norm, dimension and sampling law. The [Cologne thesis listing](https://numana.uni-koeln.de/qualifizierungsarbeiten/bachelorarbeiten) for March 2023 does not provide the proof needed to rule out overlap. Neither full passage was available for this comparison. No priority conclusion follows from these gaps.
